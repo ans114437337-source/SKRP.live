@@ -211,6 +211,7 @@ function apiMessage(code) {
     authentication_required: 'سجّل دخول Discord أولًا.', character_not_accepted: 'هذه الشخصية غير مقبولة أو لم تعد متاحة.',
     phone_not_owned: 'ما عندك شريحة لهذه الشخصية. اشترِها أولًا.', sim_not_owned: 'لا توجد شريحة لهذه الشخصية بعد.',
     insufficient_cash: 'الكاش غير كافٍ لشراء الشريحة (500).', sim_purchase_not_configured: 'شراء الشريحة يحتاج إعداد صلاحية الكتابة الآمنة لقاعدة البوت.',
+    sim_database_unavailable: 'تعذر اتصال الخادم بقاعدة البوت لإتمام الشراء. راجع سجل Render لصلاحية الكتابة واتصال MongoDB.',
     same_origin_required: 'أعد تحميل الموقع ثم حاول شراء الشريحة من الصفحة نفسها.', sim_record_invalid: 'سجل الشريحة لهذه الشخصية يحتاج مراجعة إدارة السيرفر.',
     purchase_conflict: 'تغير الرصيد أو حالة الشريحة أثناء الطلب. حدّث الصفحة وتحقق من البوت.', invalid_sim_response: 'لم يصل رقم شريحة صالح من الخادم.',
     character_not_selected: 'اختر شخصية مقبولة أولًا.', invalid_character: 'اختيار الشخصية غير صالح.',
@@ -232,6 +233,7 @@ async function apiRequest(path, options = {}) {
     credentials: 'same-origin',
     cache: 'no-store',
     ...options,
+    signal: options.signal || AbortSignal.timeout(20000),
     headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers }
   });
   const data = await response.json().catch(() => ({}));
@@ -436,7 +438,10 @@ async function purchaseSim(buttonId = 'buySim') {
     if (currentApp === 'settings') renderApp('settings');
     showToast(result.alreadyOwned ? 'الشريحة موجودة مسبقًا' : `تم شراء الشريحة · ${result.phoneNumber}`);
   } catch (error) {
-    const message = apiMessage(error.message);
+    const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError';
+    const message = timedOut
+      ? 'تأخر رد الخادم. تحقّق من رقم الشريحة قبل إعادة المحاولة لتجنب تكرار الطلب.'
+      : apiMessage(error.message);
     if (status) status.textContent = message;
     if (button) { button.disabled = false; button.textContent = 'شراء الشريحة من Settings · 500'; }
     showToast(message);
