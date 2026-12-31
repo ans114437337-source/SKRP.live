@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a12" />
+  <meta name="description" content="ساوث كينق RP — معاينة تفاعلية لعالم لعب الأدوار داخل جوالك." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="South King RP" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="southking-180.png" />
+  <title>ساوث كينق RP — عالمك بجيبك</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ساوث كينق RP">
+      <span class="brand-mark">SK</span>
+      <span class="brand-copy"><strong>ساوث كينق</strong><small>SOUTH KING RP</small></span>
+    </a>
+    <div class="header-meta">
+      <span class="demo-pill" id="connectionStatus"><i></i> غير متصل بـDiscord</span>
+      <span class="header-season">الموسم ٠١ <b>·</b> المدينة</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="intro-panel">
+      <div class="eyebrow"><span class="eyebrow-line"></span> تجربة لعب الأدوار</div>
+      <h1>عالمك،<br /><span>بجيبك.</span></h1>
+      <p class="intro-copy">شخصيتك، يوميات المدينة، وتفاصيل قصتك — كلها في واجهة جوال صُممت لعالم الـ RP.</p>
+      <div class="intro-note">
+        <span class="note-symbol">✳</span>
+        <div><strong>ابدأ بحسابك</strong><p>سجّل دخول Discord لتظهر شخصياتك المقبولة من بيانات البوت.</p></div>
+      </div>
+      <div class="feature-rail">
+        <div><span class="feature-number">٠١</span><span>شخصياتك</span></div>
+        <div><span class="feature-number">٠٢</span><span>جوال المدينة</span></div>
+        <div><span class="feature-number">٠٣</span><span>قصتك أنت</span></div>
+      </div>
+    </aside>
+
+    <section class="phone-column" aria-label="معاينة جوال ساوث كينق">
+      <div class="device" id="device">
+        <div class="device-frame-glow"></div>
+        <div class="device-screen">
+          <div class="status-bar" id="statusBar">
+            <span id="clock">٩:٤١</span>
+            <span class="status-right"><span class="signal-bars"><i></i><i></i><i></i><i></i></span><span class="wifi-mark">⌁</span><span class="battery"><i></i></span></span>
+          </div>
+          <div class="screen-stage">
+            <section class="screen loading-screen active" id="loadingScreen" aria-label="تحميل">
+              <div class="loading-orbit orbit-a"></div><div class="loading-orbit orbit-b"></div>
+              <div class="loading-brand"><span class="loading-mark">SK</span><span>ساوث كينق</span></div>
+              <div class="loading-content">
+                <p class="loading-kicker">مدينة تنتظر قصتك</p>
+                <h2>نحضّر لك<br /><span>مساحتك.</span></h2>
+                <div class="progress-copy"><span>جارٍ تجهيز تجربة المدينة</span><b id="progressLabel">١٥٪</b></div>
+                <div class="progress-track"><span id="progressFill"></span></div>
+                <p class="loading-caption">جارٍ تجهيز اتصال ساوث كينق الآمن</p>
+              </div>
+              <button class="skip-button" id="skipLoading">تخطي <span>←</span></button>
+            </section>
+
+            <section class="screen character-screen" id="characterScreen" aria-label="اختيار شخصية" hidden>
+              <div class="screen-topline"><span class="mini-brand"><i>SK</i> ساوث كينق</span><span class="step-label">Discord</span></div>
+              <video class="character-banner" autoplay muted loop playsinline aria-label="بانر ساوث كينق"><source src="south-king-banner.mp4" type="video/mp4"></video>
+              <div class="screen-heading">
+                <span class="section-kicker">هويتك في المدينة</span>
+                <h2>اختر <em>شخصيتك</em></h2>
+                <p>الشخصيات هنا من سجل البوت، ولا تظهر إلا بعد قبولها.</p>
+              </div>
+              <div class="character-list" id="characterList" aria-live="polite"><p class="store-disclaimer">جارٍ التحقق من اتصال الخادم…</p></div>
+              <div class="character-footnote" id="characterFootnote"><span class="shield-mini">◇</span> لا تُحمّل بيانات الشخصية إلا من خادم ساوث كينق.</div>
+              <button class="primary-button" id="discordLogin" type="button">تسجيل الدخول عبر Discord</button>
+              <p class="store-disclaimer" id="characterStatus" role="status" aria-live="polite">يلزم تسجيل الدخول لعرض الشخصيات.</p>
+              <button class="primary-button character-next" id="continueCharacter" disabled>متابعة بالشخصية <span>←</span></button>
+            </section>
+
+            <section class="screen unlock-screen" id="unlockScreen" aria-label="التحقق من ملكية الجوال" hidden>
+              <div class="screen-topline"><button class="text-back" id="backToCharacters">→ الشخصيات</button><span class="step-label">٢ من ٢</span></div>
+              <div class="unlock-art"><div class="phone-silhouette"><span class="silhouette-orb"></span><i>م</i><b></b></div><span class="unlock-spark spark-one">✦</span><span class="unlock-spark spark-two">✧</span></div>
+              <div class="unlock-copy"><span class="section-kicker">أهلًا <b id="selectedName">—</b></span><h2>جوالك<br /><em>مقفول بأمان.</em></h2><p>لن يفتح الهاتف إلا بعد التحقق من شرط ملكيته في بيانات البوت. ننتظر اسم الحقل أو العنصر الذي وعدت بإرساله.</p></div>
+              <div class="preview-warning"><span>ⓘ</span><div><strong>لم يكتمل إثبات الملكية</strong><small>الحقل غير محدد بعد؛ لن نتجاوز هذا الشرط أو نخمنه.</small></div></div>
+              <button class="primary-button" id="enterPhone" disabled>الهاتف مقفول — بانتظار التحقق</button>
+              <button class="subtle-button" id="resetDemo">العودة لاختيار الشخصية</button>
+            </section>
+
+            <section class="screen home-screen" id="homeScreen" aria-label="الشاشة الرئيسية" hidden>
+              <div class="home-device-line"><span class="home-device-model"><img src="apple.png" alt="Apple" /><b>iPhone</b></span><span class="home-device-caption">SOUTH KING RP</span></div>
+              <div class="home-top">
+                <div><span class="home-greeting" id="homeDate">—</span><h2>مرحبًا، <b id="homeName">شخصيتك</b></h2></div>
+                <button class="avatar-button" id="profileButton" aria-label="الملف الشخصي"><span id="homeAvatar">ن</span><i></i></button>
+              </div>
+              <div class="home-widget-row">
+                  <div class="ios-clock-widget"><span>المدينة اليوم</span><strong id="homeTime">٩:٤١</strong><small>ساوث كينق · بيانات البوت</small></div>
+                <div class="city-mini-widget"><span class="city-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><b>المدينة</b><small>قصتك تبدأ هنا</small></div>
+              </div>
+              <div class="home-section-label"><span>تطبيقات iPhone</span><small>نزّل المزيد من App Store</small></div>
+              <div class="app-grid" id="appGrid" aria-label="التطبيقات المثبتة"></div>
+              <div class="home-page-dots" id="homePageDots" aria-label="صفحات الشاشة الرئيسية"></div>
+              <button class="home-search" id="homeSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.2 4.2"/></svg><span>بحث</span></button>
+              <div class="dock" id="dock" aria-label="Dock"></div>
+            </section>
+
+            <section class="screen app-screen" id="appScreen" aria-label="تطبيق" hidden>
+              <div class="app-nav"><button class="app-back" id="appBack"><span>→</span> الرئيسية</button><span class="app-demo-tag">ساوث كينق RP</span></div>
+              <div class="app-content" id="appContent"></div>
+            </section>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="live-card"><div class="live-card-head"><span class="live-indicator"><i></i> نبض المدينة</span><span class="live-time" id="outsideClock">٩:٤١</span></div><div class="live-visual"><video class="brand-banner-video" autoplay muted loop playsinline aria-label="بانر ساوث كينق"><source src="south-king-banner.mp4" type="video/mp4"></video></div><div class="live-card-foot"><span>تجربة شخصية</span><b>ساوث كينق RP</b></div></div>
+      <div class="side-info"><span class="side-info-icon">✳</span><div><strong>كل شيء يبدأ من شخصيتك</strong><p>اختر شخصية من شاشة الجوال لتبدأ المعاينة.</p></div></div>
+      <div class="side-disclaimer"><span>ⓘ</span><p>هذه واجهة موقع وليست تطبيق iOS مستقلًا. روابط TikTok العامة يمكن عرضها من المشغل الرسمي؛ أما المكالمات والرسائل والسوق فلا تُعرض كخدمات متصلة قبل تنفيذها. الموقع مستقل عن Apple وTikTok وMeta وSpotify.</p></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer"><span>ساوث كينق RP <b>·</b> دخول Discord وبيانات بوت موثوقة</span><span>تجربة مستقلة غير تابعة للعلامات المعروضة</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
