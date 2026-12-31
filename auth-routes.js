@@ -9,7 +9,7 @@ import {
   signPayload,
   verifyPayload
 } from './session.js';
-import { acceptedCharacters, canOpenPhone, findGameUser, selectedCharacterData } from './game-data.js';
+import { acceptedCharacters, canOpenPhone, findGameUser, getBankData, performBankOperation, purchaseSim, selectedCharacterData, SIM_PRICE, writeConfigurationReady } from './game-data.js';
 
 export const DISCORD_CLIENT_ID = '1578711246012817508';
 export const DEFAULT_REDIRECT_URI = 'https://8328-irprakw0ympbkd47f2lwr-06cdcc11.sg1.manus.computer/auth/discord/callback';
@@ -22,6 +22,13 @@ function appConfigured() {
 }
 function setNoStore(res) { res.set('Cache-Control', 'no-store, private'); }
 function safeError(res, status, code) { return res.status(status).json({ error: code }); }
+export function hasSameOrigin(req) {
+  try {
+    return typeof req.get('origin') === 'string' && new URL(req.get('origin')).origin === new URL(redirectUri()).origin;
+  } catch {
+    return false;
+  }
+}
 function isMatchingState(expected, supplied) {
   if (typeof expected !== 'string' || typeof supplied !== 'string') return false;
   const a = Buffer.from(expected);
@@ -157,8 +164,34 @@ router.get('/api/rp-data', async (req, res) => {
     const record = await findGameUser(session.sub);
     const data = selectedCharacterData(record, session.characterIndex);
     if (!data) return safeError(res, 403, 'character_not_accepted');
-    if (!canOpenPhone(record, session.characterIndex)) return safeError(res, 423, 'phone_not_owned');
+    if (!canOpenPhone(record, session.characterIndex)) return safeError(res, 423, 'sim_not_owned');
     return res.json({ ...data, phoneAccess: true });
+  } catch {
+    return safeError(res, 503, 'game_data_unavailable');
+  }
+});
+
+router.post('/api/sim/purchase', async (req, res) => {
+  setNoStore(res);
+  const session = sessionFrom(req);
+  if (!session) return safeError(res, 401, 'authentication_required');
+  if (!Number.isInteger(session.characterIndex)) return safeError(res, 409, 'character_not_selected');
+  if (!hasSameOrigin(req)) return safeError(res, 403, 'same_origin_required');
+  if (!appConfigured()) return safeError(res, 503, 'service_not_configured');
+  if (!writeConfigurationReady()) return safeError(res, 503, 'sim_purchase_not_configured');
+  try {
+    const result = await purchaseSim(session.sub, session.characterIndex);
+    if (result.error) {
+      const statuses = {
+        invalid_character: 400,
+        character_not_accepted: 403,
+        insufficient_cash: 409,
+        sim_record_invalid: 409,
+        purchase_conflict: 409
+      };
+      return safeError(res, statuses[result.error] || 503, result.error);
+    }
+    return res.json({ ok: true, price: SIM_PRICE, alreadyOwned: result.alreadyOwned, phoneNumber: result.phoneNumber, cash: result.cash });
   } catch {
     return safeError(res, 503, 'game_data_unavailable');
   }
@@ -172,10 +205,70 @@ router.get('/api/phone/access', async (req, res) => {
   if (!appConfigured()) return safeError(res, 503, 'service_not_configured');
   try {
     const record = await findGameUser(session.sub);
-    const canOpen = canOpenPhone(record, session.characterIndex);
-    return res.status(canOpen ? 200 : 423).json({ canOpen, reason: canOpen ? null : 'phone_not_owned' });
+    if (!acceptedCharacters(record).some(character => character.index === session.characterIndex)) return safeError(res, 403, 'character_not_accepted');
+    if (!canOpenPhone(record, session.characterIndex)) return res.status(423).json({ canOpen: false, reason: 'sim_not_owned' });
+    return res.json({ canOpen: true, phoneNumber: record.characters[session.characterIndex].phoneNumber });
   } catch {
     return safeError(res, 503, 'game_data_unavailable');
+  }
+});
+
+const bankErrorStatus = Object.freeze({
+  invalid_character: 400,
+  invalid_bank_operation: 400,
+  invalid_amount: 400,
+  invalid_recipient: 400,
+  character_not_accepted: 403,
+  bank_unavailable_in_prison: 403,
+  bank_unavailable_while_clamped: 403,
+  bank_service_blocked: 403,
+  insufficient_cash: 409,
+  insufficient_bank_balance: 409,
+  recipient_not_found: 404,
+  cannot_transfer_to_self: 409
+});
+
+router.get('/api/bank', async (req, res) => {
+  setNoStore(res);
+  const session = sessionFrom(req);
+  if (!session) return safeError(res, 401, 'authentication_required');
+  if (!Number.isInteger(session.characterIndex)) return safeError(res, 409, 'character_not_selected');
+  if (!appConfigured()) return safeError(res, 503, 'service_not_configured');
+  try {
+    const record = await findGameUser(session.sub);
+    if (!acceptedCharacters(record).some(character => character.index === session.characterIndex)) return safeError(res, 403, 'character_not_accepted');
+    if (!canOpenPhone(record, session.characterIndex)) return safeError(res, 423, 'sim_not_owned');
+    const result = await getBankData(session.sub, session.characterIndex);
+    if (result.error) return safeError(res, bankErrorStatus[result.error] || 503, result.error);
+    return res.json(result);
+  } catch {
+    return safeError(res, 503, 'game_data_unavailable');
+  }
+});
+
+router.post('/api/bank/:operation', async (req, res) => {
+  setNoStore(res);
+  const session = sessionFrom(req);
+  if (!session) return safeError(res, 401, 'authentication_required');
+  if (!Number.isInteger(session.characterIndex)) return safeError(res, 409, 'character_not_selected');
+  if (!hasSameOrigin(req)) return safeError(res, 403, 'same_origin_required');
+  if (!appConfigured() || !writeConfigurationReady()) return safeError(res, 503, 'bank_write_not_configured');
+  if (!['deposit', 'withdraw', 'transfer'].includes(req.params.operation)) return safeError(res, 404, 'not_found');
+  try {
+    const record = await findGameUser(session.sub);
+    if (!acceptedCharacters(record).some(character => character.index === session.characterIndex)) return safeError(res, 403, 'character_not_accepted');
+    if (!canOpenPhone(record, session.characterIndex)) return safeError(res, 423, 'sim_not_owned');
+    const result = await performBankOperation({
+      discordId: session.sub,
+      characterIndex: session.characterIndex,
+      operation: req.params.operation,
+      amount: req.body?.amount,
+      recipientIdentity: req.body?.recipientIdentity
+    });
+    if (result.error) return safeError(res, bankErrorStatus[result.error] || 503, result.error);
+    return res.json(result);
+  } catch {
+    return safeError(res, 503, 'bank_operation_failed');
   }
 });
 
