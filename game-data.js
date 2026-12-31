@@ -95,35 +95,11 @@ export function selectedCharacterData(userRecord, characterIndex) {
   };
 }
 
-// الجوال يفتح فقط إذا كان غرض الجوال (المشترى من البوت) في حقيبة الشخصية المختارة.
+// مؤقتاً: الجوال يفتح لأي شخصية مقبولة (بدون شرط الحقيبة) عشان التجربة.
+// لاحقاً نرجع شرط «الهاتف المحمول» بعد ما نشوف شكل inv الحقيقي.
 export function canOpenPhone(userRecord, characterIndex, env = process.env) {
   const character = userRecord?.characters?.[characterIndex];
-  if (character?.id?.accepted !== true || !Array.isArray(character.inv)) return false;
-  const names = (env.SOUTHKING_PHONE_ITEM || 'phone,جوال,الهاتف المحمول')
-    .split(',')
-    .map(n => n.trim().toLowerCase().replace(/\s+/g, ' '))
-    .filter(Boolean);
-
-  function matchesName(raw) {
-    const itemName = String(raw ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
-    if (!itemName) return false;
-    return names.some(n => itemName === n || itemName.includes(n) || n.includes(itemName));
-  }
-
-  return character.inv.some(e => {
-    // حالة 1: العنصر نص مباشر مثل "الهاتف المحمول"
-    if (typeof e === 'string') return matchesName(e);
-
-    // حالة 2: العنصر object
-    if (!e || typeof e !== 'object' || Array.isArray(e)) return false;
-
-    const rawName = e.item ?? e.name ?? e.itemName ?? e.label ?? e.title ?? e.id ?? e.item_name ?? '';
-    if (!matchesName(rawName)) return false;
-
-    // الكمية (لو ما فيه حقل كمية نعتبرها 1)
-    const count = Number(e.count ?? e.amount ?? e.quantity ?? e.qty ?? 1);
-    return count > 0;
-  });
+  return character?.id?.accepted === true;
 }
 
 export const collectionName = COLLECTION_NAME;
