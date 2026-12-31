@@ -54,6 +54,7 @@ async function getWriteCollections() {
       appName: 'SouthKingRP-SIM-Purchase',
       serverSelectionTimeoutMS: 7000,
       connectTimeoutMS: 7000,
+      socketTimeoutMS: 12000,
       maxPoolSize: 3
     });
     writeClientPromise = client.connect().then(connected => {
