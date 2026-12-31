@@ -1,4 +1,4 @@
-const CACHE_NAME = 'south-king-rp-pwa-v6';
+const CACHE_NAME = 'south-king-rp-pwa-v7';
 const CORE_ASSETS = [
   '/',
   '/index.html',
