@@ -103,16 +103,26 @@ export function canOpenPhone(userRecord, characterIndex, env = process.env) {
     .split(',')
     .map(n => n.trim().toLowerCase().replace(/\s+/g, ' '))
     .filter(Boolean);
-  return character.inv.some(e => {
-    if (!e || typeof e !== 'object') return false;
-    // نقرأ الاسم من أكثر من حقل محتمل
-    const rawName = e.item ?? e.name ?? e.itemName ?? e.label ?? e.title ?? e.id ?? '';
-    const itemName = String(rawName).trim().toLowerCase().replace(/\s+/g, ' ');
-    // الكمية من أكثر من حقل
-    const count = Number(e.count ?? e.amount ?? e.quantity ?? e.qty ?? 1);
-    if (count <= 0) return false;
-    // تطابق كامل أو يحتوي على أحد الأسماء
+
+  function matchesName(raw) {
+    const itemName = String(raw ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!itemName) return false;
     return names.some(n => itemName === n || itemName.includes(n) || n.includes(itemName));
+  }
+
+  return character.inv.some(e => {
+    // حالة 1: العنصر نص مباشر مثل "الهاتف المحمول"
+    if (typeof e === 'string') return matchesName(e);
+
+    // حالة 2: العنصر object
+    if (!e || typeof e !== 'object' || Array.isArray(e)) return false;
+
+    const rawName = e.item ?? e.name ?? e.itemName ?? e.label ?? e.title ?? e.id ?? e.item_name ?? '';
+    if (!matchesName(rawName)) return false;
+
+    // الكمية (لو ما فيه حقل كمية نعتبرها 1)
+    const count = Number(e.count ?? e.amount ?? e.quantity ?? e.qty ?? 1);
+    return count > 0;
   });
 }
 
