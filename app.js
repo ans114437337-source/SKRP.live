@@ -82,6 +82,7 @@ let selectedCharacter = null;
 let accountData = null;
 let rpData = null;
 let loadingTimer = null;
+let loadingFinished = false;
 let toastTimer = null;
 let currentApp = null;
 let currentHomePage = 0;
@@ -143,8 +144,38 @@ function showScreen(id) {
   next.hidden = false;
   requestAnimationFrame(() => next.classList.add('active'));
 }
+function setLoadingProgress(progress) {
+  const value = Math.max(15, Math.min(100, Math.round(Number(progress) || 0)));
+  const fill = $('#progressFill');
+  const label = $('#progressLabel');
+  if (fill) fill.style.width = `${value}%`;
+  if (label) label.textContent = `${toArabicNumber(value)}٪`;
+}
+function startLoading() {
+  if (loadingTimer) {
+    clearInterval(loadingTimer);
+    clearTimeout(loadingTimer);
+  }
+  loadingFinished = false;
+  setLoadingProgress(15);
+  const startedAt = Date.now();
+  const duration = 2000;
+  loadingTimer = setInterval(() => {
+    if (loadingFinished) return;
+    const progress = Math.min(100, 15 + ((Date.now() - startedAt) / duration) * 85);
+    setLoadingProgress(progress);
+    if (progress >= 100) finishLoading();
+  }, 50);
+}
 async function finishLoading() {
-  if (loadingTimer) clearTimeout(loadingTimer);
+  if (loadingFinished) return;
+  loadingFinished = true;
+  if (loadingTimer) {
+    clearInterval(loadingTimer);
+    clearTimeout(loadingTimer);
+    loadingTimer = null;
+  }
+  setLoadingProgress(100);
   showScreen('characterScreen');
   await loadAccount();
 }
@@ -566,36 +597,6 @@ function handleAction(action) {
   }
 }
 
-$('#skipLoading').addEventListener('click', finishLoading);
-$('#continueCharacter').addEventListener('click', chooseCharacter);
-$('#buySim')?.addEventListener('click', purchaseSim);
-$('#backToCharacters').addEventListener('click', () => showScreen('characterScreen'));
-$('#enterPhone').addEventListener('click', async () => {
-  if (!selectedCharacter) return;
-  $('#enterPhone').disabled = true;
-  try {
-    const access = await apiRequest('/api/phone/access');
-    if (!access.canOpen) throw new Error(access.reason || 'phone_not_owned');
-    setSimUi(true, access.phoneNumber || '');
-    rpData = await apiRequest('/api/rp-data');
-    $('#homeName').textContent = selectedCharacter.first || selectedCharacter.fullName || 'شخصيتك';
-    $('#homeAvatar').textContent = (selectedCharacter.first || 'ش').charAt(0);
-    renderHomeApps();
-    showScreen('homeScreen');
-  } catch (error) {
-    showToast(apiMessage(error.message));
-    if (error.message === 'phone_not_owned' || error.message === 'sim_not_owned') setSimUi(false);
-    else setSimUi(true);
-  }
-});
-$('#resetDemo').addEventListener('click', resetDemo);
-$$('.character-card').forEach(card => card.addEventListener('click', () => {
-  $$('.character-card').forEach(other => { other.classList.remove('selected'); other.setAttribute('aria-pressed', 'false'); });
-  card.classList.add('selected');
-  card.setAttribute('aria-pressed', 'true');
-  selectedCharacter = characters[card.dataset.character];
-  $('#continueCharacter').disabled = false;
-}));
 document.body.addEventListener('click', event => {
   const openButton = event.target.closest('[data-open-app]');
   if (openButton) { openApp(openButton.dataset.openApp); return; }
@@ -620,7 +621,7 @@ $('#homeScreen').addEventListener('touchend', event => {
 applyWallpaper();
 updateClock();
 setInterval(updateClock, 30000);
-loadingTimer = setTimeout(finishLoading, 2000);
+
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('service-worker.js').catch(() => {});
 }
@@ -1313,7 +1314,7 @@ $('#homeScreen').addEventListener('touchend', event => {
 applyWallpaper();
 updateClock();
 setInterval(updateClock, 30000);
-loadingTimer = setTimeout(finishLoading, 2000);
+startLoading();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('service-worker.js').catch(() => {});
 }
