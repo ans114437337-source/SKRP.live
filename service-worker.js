@@ -1,10 +1,9 @@
-const CACHE_NAME = 'south-king-rp-pwa-v7';
+const CACHE_NAME = 'south-king-rp-pwa-v8';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
-  '/app2.js',
   '/manifest.webmanifest',
   '/assets/icons/apple.png',
   '/assets/icons/tiktok.png',
