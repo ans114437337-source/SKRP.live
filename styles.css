@@ -396,46 +396,31 @@ body{background:radial-gradient(ellipse at 50% 42%,#172d55 0%,transparent 38%),l
 .wallpaper-upload-row{display:grid;gap:8px;margin-top:12px}
 .wallpaper-preview{background-size:cover!important;background-position:center!important}
 
-/* SIM purchase card: added without removing the supplied app styles */
-.sim-purchase-card{margin:13px 0 10px;padding:13px;border:1px solid #83b4ff45;border-radius:17px;background:linear-gradient(135deg,#367deb22,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12}
-.sim-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#eef5ff;font-size:10px;font-weight:650}
-.sim-card-heading strong{color:#bcd7ff;font-size:13px;direction:rtl}
-.sim-card-heading small{font-size:8px;color:#9baec9;font-weight:500}
-.sim-purchase-card p{margin:8px 0 0;color:#aebbd0;font-size:8px;line-height:1.7}
-.sim-owned-number{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 10px;border:1px solid #73d6a733;border-radius:12px;background:#3ab67b12}
-.sim-owned-number[hidden]{display:none}
-.sim-owned-number span{font-size:8px;color:#a9c8b8}
-.sim-owned-number strong{font:700 14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.7px;color:#b4f1cf;direction:ltr}
-.sim-buy-button{margin-top:10px}
-.sim-buy-button:disabled{opacity:.58;cursor:not-allowed}
-@media(max-width:700px){.sim-purchase-card{margin-top:10px;padding:12px}.sim-card-heading{font-size:10px}.sim-owned-number strong{font-size:15px}}
+/* Official service launchers */
+.official-service-card{display:grid;gap:8px;margin:10px 0 13px;padding:11px;border:1px solid #83b4ff35;border-radius:16px;background:linear-gradient(135deg,#3478f61c,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12}
+.official-service-heading{display:flex;align-items:center;gap:9px;min-width:0}
+.official-service-heading>span:last-child{display:grid;gap:3px;min-width:0}
+.official-service-heading b{font:650 10px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;color:#f4f8ff;direction:ltr;text-align:right}
+.official-service-heading small{font-size:7px;color:#a9bbd3}
+.official-service-icon{width:38px;height:38px;flex:0 0 38px;border-radius:11px}
+.official-service-icon img{width:72%;height:72%}
+.official-service-card p{margin:0;color:#aebbd0;font-size:8px;line-height:1.7}
+.official-service-link{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid #8bb9ff50;border-radius:11px;background:linear-gradient(180deg,#438dff,#1768e9);color:#fff;text-decoration:none;font-size:9px;font-weight:650}
+.official-service-link span{font:700 13px Arial,sans-serif}
+.official-service-link:focus-visible{outline:2px solid #c3ddff;outline-offset:2px}
+.app-art-chatgpt,.app-art-manus,.app-art-grok{background:#050505}
+.app-art-gemini{background:#f6f7fb}
+.app-art-gemini img{width:86%;height:86%}
+.app-art-chatgpt img,.app-art-manus img,.app-art-grok img{width:74%;height:74%}
 
-/* Independent WhatsApp RP chat screens */
-.wa-identity{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px;padding:10px 12px;border:1px solid #56d18b32;border-radius:14px;background:linear-gradient(120deg,#1ebd6b1c,#ffffff06)}
-.wa-identity span{font-size:8px;color:#a9cbb7}
-.wa-identity strong{font:650 11px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#baf4d0;direction:ltr}
-.wa-new-chat{display:grid;gap:7px;margin:10px 0 12px;padding:10px;border:1px solid #ffffff16;border-radius:15px;background:#ffffff07}
-.wa-new-chat input,.wa-compose input{width:100%;min-width:0;height:39px;padding:0 11px;border:1px solid #ffffff1d;border-radius:11px;background:#07101d;color:#f3f7ff;font:10px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif}
-.wa-new-chat input::placeholder,.wa-compose input::placeholder{color:#8796aa}
-.wa-chat-list{display:grid;gap:7px}
-.wa-chat-row{display:flex;align-items:center;gap:6px;padding:7px 8px;border:1px solid #ffffff15;border-radius:15px;background:linear-gradient(110deg,#1fc16d12,#ffffff07)}
-.wa-chat-open{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:right}
-.wa-avatar{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(145deg,#47dd85,#109454);color:#fff;font-size:15px;font-weight:700}
-.wa-chat-copy{display:grid;gap:2px;min-width:0;flex:1}
-.wa-chat-copy b{font-size:10px;color:#f2fff7}
-.wa-chat-copy small{font-size:7px;color:#95bca4}
-.wa-chat-copy .wa-last-message{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b5c3ba}
-.wa-chat-row time{font-size:7px;color:#89a996;align-self:flex-start;padding-top:4px}
-.wa-delete{width:25px;height:25px;border:0;border-radius:8px;background:#ffffff0b;color:#ff9b9b;font-size:16px}
-.wa-back{margin:0 auto 8px}
-.wa-thread{display:flex;flex-direction:column;gap:8px;min-height:160px;max-height:55vh;overflow:auto;padding:12px;border:1px solid #ffffff12;border-radius:17px;background:radial-gradient(ellipse at top,#17482e35,transparent 60%),#07110d}
-.wa-bubble{max-width:84%;padding:9px 11px;border-radius:14px;display:grid;gap:4px;box-shadow:0 3px 10px #0002}
-.wa-bubble p{margin:0;font-size:10px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.wa-bubble small{justify-self:end;font-size:7px;opacity:.7}
-.wa-bubble.mine{align-self:flex-start;background:#075e45;color:#f0fff6;border-bottom-right-radius:4px}
-.wa-bubble.theirs{align-self:flex-end;background:#202a25;color:#edf4ef;border:1px solid #ffffff12;border-bottom-left-radius:4px}
-.wa-thread-empty{align-self:center;margin:auto;color:#a2b6a8;font-size:9px}
-.wa-compose{display:flex;align-items:center;gap:7px;margin:9px 0 12px;padding:5px;border:1px solid #ffffff15;border-radius:14px;background:#ffffff08}
-.wa-compose input{border:0;background:transparent}
-.wa-compose button{height:34px;padding:0 13px;border:0;border-radius:10px;background:linear-gradient(145deg,#32d47a,#119456);color:#fff;font-size:9px;font-weight:700;white-space:nowrap}
-@media(max-width:700px){.wa-thread{max-height:52vh;min-height:140px}.wa-chat-row{padding:8px}.wa-avatar{width:40px;height:40px;flex-basis:40px}}
+/* South King RP SIM purchase card */
+.sim-purchase-card{margin:12px 0 10px;padding:12px;border:1px solid #80adff38;border-radius:17px;background:linear-gradient(135deg,#367deb26,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12}
+.sim-card-heading{display:flex;align-items:center;justify-content:space-between;color:#f4f8ff;font-size:10px;font-weight:600}
+.sim-card-heading strong{font:700 16px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;color:#cfe2ff;direction:rtl}
+.sim-card-heading small{font:500 8px var(--font);color:#a9bbd3}
+.sim-purchase-card>p{font-size:8px;line-height:1.7;color:#a8b8ce;margin:7px 0}
+.sim-owned-number{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;margin:8px 0;border:1px solid #71d6a434;border-radius:11px;background:#35a76b12}
+.sim-owned-number span{font-size:8px;color:#a8c9ba}
+.sim-owned-number strong{font:700 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;color:#d5ffea;direction:ltr;letter-spacing:1px}
+.sim-buy-button{height:41px;margin-top:6px;font-size:11px}
+.sim-buy-button[hidden]{display:none}
