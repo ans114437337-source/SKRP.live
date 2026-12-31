@@ -99,8 +99,14 @@ export function selectedCharacterData(userRecord, characterIndex) {
 export function canOpenPhone(userRecord, characterIndex, env = process.env) {
   const character = userRecord?.characters?.[characterIndex];
   if (character?.id?.accepted !== true || !Array.isArray(character.inv)) return false;
-  const names = (env.SOUTHKING_PHONE_ITEM || 'phone,جوال').split(',').map(n => n.trim().toLowerCase()).filter(Boolean);
-  return character.inv.some(e => names.includes(String(e?.item ?? '').trim().toLowerCase()) && Number(e?.count) > 0);
+  const names = (env.SOUTHKING_PHONE_ITEM || 'phone,جوال,الهاتف المحمول').split(',').map(n => n.trim().toLowerCase()).filter(Boolean);
+  return character.inv.some(e => {
+    if (!e || typeof e !== 'object') return false;
+    const rawName = e.item ?? e.name ?? e.itemName ?? e.label ?? e.title ?? '';
+    const itemName = String(rawName).trim().toLowerCase();
+    const count = Number(e.count ?? e.amount ?? e.quantity ?? 0);
+    return names.includes(itemName) && count > 0;
+  });
 }
 
 export const collectionName = COLLECTION_NAME;
