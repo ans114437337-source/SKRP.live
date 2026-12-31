@@ -1,22 +1,27 @@
-const CACHE_NAME = 'south-king-rp-pwa-v3';
+const CACHE_NAME = 'south-king-rp-pwa-v5';
 const CORE_ASSETS = [
   '/',
-  'index.html',
-  'styles.css',
-  'app.js',
-  'manifest.webmanifest',
-  'apple.png',
-  'tiktok.png',
-  'whatsapp.png',
-  'appstore.svg',
-  'spotify.svg',
-  'safari.svg',
-  'applepay.svg',
-  'x.svg',
-  'southking-180.png',
-  'southking-192.png',
-  'southking-512.png',
-  'south-king-banner.mp4'
+  '/index.html',
+  '/styles.css',
+  '/app.js',
+  '/app2.js',
+  '/manifest.webmanifest',
+  '/assets/icons/apple.png',
+  '/assets/icons/tiktok.png',
+  '/assets/icons/whatsapp.png',
+  '/assets/icons/appstore.svg',
+  '/assets/icons/spotify.svg',
+  '/assets/icons/safari.svg',
+  '/assets/icons/applepay.svg',
+  '/assets/icons/x.svg',
+  '/assets/icons/chatgpt.png',
+  '/assets/icons/gemini.png',
+  '/assets/icons/manus.png',
+  '/assets/icons/grok.png',
+  '/assets/icons/southking-180.png',
+  '/assets/icons/southking-192.png',
+  '/assets/icons/southking-512.png',
+  '/south-king-banner.mp4'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
