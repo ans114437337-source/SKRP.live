@@ -478,3 +478,5 @@ body{background:radial-gradient(ellipse at 50% 42%,#172d55 0%,transparent 38%),l
 @media(max-width:380px){.bank-transfer-form{grid-template-columns:1fr 1fr}.bank-transfer-form button{grid-column:1/-1;padding:9px}.tiktok-player-frame{height:48vh}.sim-settings-card{align-items:flex-start}}
 
 .settings-route-label{display:inline-flex;align-items:center;align-self:flex-start;margin-bottom:11px;padding:5px 8px;border:1px solid #83b4ff35;border-radius:8px;background:#3478f61a;color:#a9ceff;font-size:8px;font-weight:650;letter-spacing:.35px}
+
+.sim-owned-number[hidden] { display: none; }
