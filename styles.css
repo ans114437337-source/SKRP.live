@@ -424,3 +424,29 @@ body{background:radial-gradient(ellipse at 50% 42%,#172d55 0%,transparent 38%),l
 .sim-owned-number strong{font:700 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;color:#d5ffea;direction:ltr;letter-spacing:1px}
 .sim-buy-button{height:41px;margin-top:6px;font-size:11px}
 .sim-buy-button[hidden]{display:none}
+.inline-svg-icon,.ui-icon{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:14px;height:14px;vertical-align:middle}
+.inline-svg-icon svg,.ui-icon svg{display:block;width:100%;height:100%}
+.app-action{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.file-upload-btn>span{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.file-upload-btn .inline-svg-icon{width:17px;height:17px}
+.wifi-mark{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;transform:none;line-height:1}
+.wifi-mark svg{width:15px;height:15px}
+.skip-button .ui-icon,.text-back .ui-icon,.app-back .ui-icon{width:13px;height:13px}
+.primary-button .ui-icon{width:14px;height:14px;margin-inline-start:5px}
+.shield-mini{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;font-size:0}
+.shield-mini svg{width:100%;height:100%}
+.portrait-star{display:grid;place-items:center;line-height:0}
+.portrait-star .inline-svg-icon{width:12px;height:12px}
+.unlock-spark{width:19px;height:19px;line-height:0}
+.spark-two{width:24px;height:24px}
+.chat-avatar.map-pin-avatar svg{width:19px;height:19px;display:block;color:#fff}
+.empty-state .inline-svg-icon{width:25px;height:25px;color:#ac96f6;margin:0 auto 8px}
+.side-info-icon svg{width:16px;height:16px;display:block}
+.side-disclaimer>span{display:inline-flex;flex:0 0 auto;width:14px;height:14px}
+.side-disclaimer>span svg{width:100%;height:100%;display:block}
+.note-symbol svg{width:17px;height:17px;display:block}
+.browser-search-form{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:9px;border:1px solid #83b4ff33;border-radius:14px;background:#3478f612}
+.browser-search-form input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid #ffffff20;border-radius:10px;background:#07101d;color:#f3f7ff;font:9px -apple-system,BlinkMacSystemFont,Arial,sans-serif;direction:ltr;text-align:left}
+.browser-search-form input::placeholder{color:#7789a2}
+.safari-viewport{height:min(42vh,360px);min-height:220px;overflow:hidden;border:1px solid #ffffff22;border-radius:14px;background:#fff;box-shadow:0 8px 24px #0003}
+.safari-viewport iframe{display:block;width:100%;height:100%;border:0;background:#fff}
