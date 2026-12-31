@@ -23,26 +23,42 @@ const apps = [
   { id: 'mail', name: 'Mail', sub: 'البريد', icon: 'mail', system: true },
   { id: 'music', name: 'Music', sub: 'الموسيقى', icon: 'music', system: true },
   { id: 'settings', name: 'Settings', sub: 'الإعدادات', icon: 'settings', system: true },
-  { id: 'tiktok', name: 'TikTok', sub: 'مقاطعك', icon: 'tiktok', catalog: true, description: 'ارفع فيديوهاتك من الجهاز أو الصق رابط TikTok عام.' },
-  { id: 'whatsapp', name: 'WhatsApp', sub: 'دردشة RP', icon: 'whatsapp', catalog: true, description: 'محادثات RP محلية على هذا الجهاز.' },
-  { id: 'x', name: 'X', sub: 'التغريد', icon: 'x', catalog: true, description: 'انشر تغريدات RP محلية على هذا الجهاز.' },
-  { id: 'spotify', name: 'Spotify', sub: 'قوائم RP', icon: 'spotify', catalog: true, description: 'شغّل مقاطع صوتية أو روابط يوتيوب للـ RP.' },
-  { id: 'darkweb', name: 'Dark Web', sub: 'سوق سري', icon: 'darkweb', catalog: true, description: 'سوق RP سري محلي على الجهاز.' },
-  { id: 'citymarket', name: 'City Market', sub: 'سوق المدينة', icon: 'citymarket', catalog: true, description: 'سوق RP عام محلي على الجهاز.' },
-  { id: 'inventory', name: 'Inventory', sub: 'الحقيبة', icon: 'inventory', catalog: true, description: 'عرض عناصر الحقيبة من البوت أو قائمة محلية.' },
-  { id: 'missions', name: 'Missions', sub: 'المهام', icon: 'missions', catalog: true, description: 'مهام RP محلية يمكنك إضافتها وتتبعها.' },
-  { id: 'chatgpt', name: 'ChatGPT', sub: 'مساعد ذكي', icon: 'chatgpt', catalog: true, description: 'دردشة مع مساعد ChatGPT داخل الجوال.' },
-  { id: 'grok', name: 'Grok', sub: 'مساعد xAI', icon: 'grok', catalog: true, description: 'دردشة مع Grok داخل الجوال.' }
+  { id: 'tiktok', name: 'TikTok', sub: 'مقاطع عامة', icon: 'tiktok', catalog: true, description: 'عرض مقطع عام من مشغل TikTok الرسمي عبر رابط يضيفه المستخدم.' },
+  { id: 'whatsapp', name: 'WhatsApp', sub: 'مراسلة RP', icon: 'whatsapp', catalog: true, description: 'محادثات RP مستقلة محلية؛ التواصل بين اللاعبين يحتاج خدمة خادم.' },
+  { id: 'x', name: 'X', sub: 'تغريدات RP', icon: 'x', catalog: true, description: 'نشر وحذف تغريدات RP محفوظة على هذا الجهاز.' },
+  { id: 'spotify', name: 'Spotify', sub: 'مشغل RP', icon: 'spotify', catalog: true, description: 'تشغيل ملفات صوت محلية وروابط صوت عامة.' },
+  { id: 'chatgpt', name: 'ChatGPT', sub: 'خدمة OpenAI الرسمية', icon: 'chatgpt', catalog: true, description: 'يفتح موقع ChatGPT الرسمي؛ يلزم تسجيل الدخول إلى حساب OpenAI.' },
+  { id: 'gemini', name: 'Gemini', sub: 'خدمة Google الرسمية', icon: 'gemini', catalog: true, description: 'يفتح Gemini الرسمي؛ يلزم تسجيل الدخول إلى حساب Google.' },
+  { id: 'manus', name: 'Manus', sub: 'خدمة Manus الرسمية', icon: 'manus', catalog: true, description: 'يفتح Manus الرسمي؛ يلزم تسجيل الدخول إلى حساب Manus.' },
+  { id: 'grok', name: 'Grok', sub: 'خدمة xAI الرسمية', icon: 'grok', catalog: true, description: 'يفتح Grok الرسمي؛ يلزم تسجيل الدخول إلى حسابك لدى الخدمة.' },
+  { id: 'darkweb', name: 'Dark Web', sub: 'إعلانات RP', icon: 'darkweb', catalog: true, description: 'لوحة عروض RP محلية؛ لا تنفذ معاملات أو نقل أغراض من البوت.' },
+  { id: 'citymarket', name: 'City Market', sub: 'سوق RP', icon: 'citymarket', catalog: true, description: 'إعلانات محلية للشخصية؛ المعاملات تتطلب API آمنًا في الخادم.' },
+  { id: 'inventory', name: 'Inventory', sub: 'بيانات البوت فقط', icon: 'inventory', catalog: true, description: 'تُعرض عناصر الحقيبة من قاعدة البوت بعد تحقق الملكية.' },
+  { id: 'missions', name: 'Missions', sub: 'مهام RP', icon: 'missions', catalog: true, description: 'إنشاء مهام شخصية ومتابعة إنجازها محليًا.' }
 ];
 const appById = Object.fromEntries(apps.map(app => [app.id, app]));
 const externalIcons = {
-  tiktok: 'tiktok.png',
-  whatsapp: 'whatsapp.png',
-  appstore: 'appstore.svg',
-  spotify: 'spotify.svg',
-  safari: 'safari.svg',
-  applepay: 'applepay.svg',
-  x: 'x.svg'
+  tiktok: '/assets/icons/tiktok.png',
+  whatsapp: '/assets/icons/whatsapp.png',
+  appstore: '/assets/icons/appstore.svg',
+  spotify: '/assets/icons/spotify.svg',
+  safari: '/assets/icons/safari.svg',
+  applepay: '/assets/icons/applepay.svg',
+  x: '/assets/icons/x.svg',
+  chatgpt: '/assets/icons/chatgpt.png',
+  gemini: '/assets/icons/gemini.png',
+  manus: '/assets/icons/manus.png',
+  grok: '/assets/icons/grok.png'
+};
+const officialServices = {
+  tiktok: { name: 'TikTok', url: 'https://www.tiktok.com/', detail: 'تسجيل الدخول وموجز TikTok الأصلي يفتحان على موقع الخدمة.' },
+  whatsapp: { name: 'WhatsApp Web', url: 'https://web.whatsapp.com/', detail: 'اربط حسابك من صفحة WhatsApp الرسمية؛ محادثات RP المحلية تبقى منفصلة.' },
+  x: { name: 'X', url: 'https://x.com/', detail: 'افتح موجز X الحقيقي وسجّل الدخول لدى الخدمة.' },
+  spotify: { name: 'Spotify', url: 'https://open.spotify.com/', detail: 'افتح مكتبتك ومشغل Spotify الرسمي؛ قد يتطلب حسابًا.' },
+  chatgpt: { name: 'ChatGPT', url: 'https://chatgpt.com/', detail: 'الذكاء الاصطناعي يعمل على خدمة OpenAI الرسمية، وليس داخل خادم ساوث كينق.' },
+  gemini: { name: 'Gemini', url: 'https://gemini.google.com/app', detail: 'الذكاء الاصطناعي يعمل على خدمة Google الرسمية، وليس داخل خادم ساوث كينق.' },
+  manus: { name: 'Manus', url: 'https://manus.im/', detail: 'افتح موقع Manus الرسمي واستخدم حسابك هناك.' },
+  grok: { name: 'Grok', url: 'https://grok.com/', detail: 'الذكاء الاصطناعي يعمل على خدمة Grok الرسمية، وليس داخل خادم ساوث كينق.' }
 };
 const svg = {
   phone: '<svg viewBox="0 0 24 24"><path d="M6.6 2.8 9.1 2a1.8 1.8 0 0 1 2.2 1.1l1.1 3.2a1.8 1.8 0 0 1-.5 1.9l-1.4 1.2a14.1 14.1 0 0 0 5.1 5.1l1.2-1.4a1.8 1.8 0 0 1 1.9-.5l3.2 1.1a1.8 1.8 0 0 1 1.1 2.2l-.8 2.5a2.4 2.4 0 0 1-2.5 1.7C10.5 19.2 4.8 13.5 3 5.3a2.4 2.4 0 0 1 1.7-2.5Z"/></svg>',
@@ -58,27 +74,12 @@ const svg = {
   citymarket: '<svg viewBox="0 0 24 24"><path d="M3 9h18l-1.4-5H4.4L3 9Zm2 2v9h14v-9M9 20v-5h6v5M3 9a2.2 2.2 0 0 0 4.4 0 2.2 2.2 0 0 0 4.4 0 2.2 2.2 0 0 0 4.4 0 2.2 2.2 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
   inventory: '<svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8Zm4 0V6a4 4 0 1 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   missions: '<svg viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg>',
-  chatgpt: '<svg viewBox="0 0 24 24"><path d="M12 3c-1.6 0-3 .9-3.7 2.2A4 4 0 0 0 5 9c0 .4 0 .8.1 1.2A3.8 3.8 0 0 0 4 13.5 3.8 3.8 0 0 0 7.2 17c.3 1.4 1.4 2.5 2.8 2.8A3.8 3.8 0 0 0 13.5 22 3.8 3.8 0 0 0 17 18.9c.4 0 .8.1 1.2.1A4 4 0 0 0 21.8 15c0-1.4-.8-2.7-2-3.4A4 4 0 0 0 18.5 7a4 4 0 0 0-3.3-1.8A3.9 3.9 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>',
-  grok: '<svg viewBox="0 0 24 24"><path d="M4 8.5 12 3l8 5.5v7L12 21l-8-5.5v-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8v8M9 12h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
   southking: '<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5.1-3.4 8.7-8 11-4.6-2.3-8-5.9-8-11V5l8-3Z"/><path d="m8 12 2.4 2.4L16.5 8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const defaultState = {
-  installedApps: [...DEFAULT_INSTALLED, 'tiktok', 'whatsapp', 'x', 'spotify', 'darkweb', 'citymarket', 'inventory', 'missions', 'chatgpt', 'grok'],
-  wallpaper: 'aurora',
-  customWallpaper: null,
-  tiktokVideos: [],
-  localVideos: [],
-  tweets: [],
-  chats: [],
-  whatsappChats: [],
-  callLog: [],
-  photos: [],
-  musicTracks: [],
-  marketItems: [],
-  missionsList: [],
-  mails: [],
-  mapPins: [],
-  aiChats: { chatgpt: [], grok: [] }
+  installedApps: [...DEFAULT_INSTALLED, 'tiktok', 'whatsapp', 'x', 'spotify', 'darkweb', 'citymarket', 'inventory', 'missions'],
+  wallpaper: 'aurora', customWallpaper: null, tiktokVideos: [], localVideos: [], tweets: [], chats: [], whatsappChats: [],
+  callLog: [], photos: [], musicTracks: [], marketItems: [], missionsList: [], mails: [], mapPins: []
 };
 let state = loadState();
 let selectedCharacter = null;
@@ -93,36 +94,26 @@ const pendingInstalls = new Set();
 
 function loadState() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return clone(defaultState);
-    const saved = JSON.parse(stored);
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (!saved) return clone(defaultState);
     return {
-      installedApps: [...new Set([
-        ...(Array.isArray(saved.installedApps) ? saved.installedApps.filter(id => appById[id]) : DEFAULT_INSTALLED),
-        ...defaultState.installedApps
-      ])],
+      ...clone(defaultState),
+      installedApps: [...new Set([...(Array.isArray(saved.installedApps) ? saved.installedApps.filter(id => appById[id]) : []), ...defaultState.installedApps])],
       wallpaper: saved.wallpaper === 'custom' || Object.prototype.hasOwnProperty.call(wallpaperPresets, saved.wallpaper) ? saved.wallpaper : defaultState.wallpaper,
       customWallpaper: typeof saved.customWallpaper === 'string' && saved.customWallpaper.startsWith('data:image/') ? saved.customWallpaper : null,
       tiktokVideos: Array.isArray(saved.tiktokVideos) ? saved.tiktokVideos.map(parseTikTokVideoUrl).filter(Boolean).map(video => video.url).slice(0, 5) : [],
-      localVideos: Array.isArray(saved.localVideos) ? saved.localVideos.filter(v => v && typeof v.dataUrl === 'string').slice(0, 4) : [],
+      localVideos: Array.isArray(saved.localVideos) ? saved.localVideos.filter(v => v && typeof v.dataUrl === 'string' && v.dataUrl.startsWith('data:video/')).slice(0, 4) : [],
       tweets: Array.isArray(saved.tweets) ? saved.tweets.filter(t => t && typeof t.text === 'string').slice(0, 50) : [],
       chats: Array.isArray(saved.chats) ? saved.chats.filter(c => c && typeof c.name === 'string').slice(0, 30) : [],
-      whatsappChats: Array.isArray(saved.whatsappChats) ? saved.whatsappChats.filter(c => c && typeof c.name === 'string' && typeof c.phone === 'string').slice(0, 30).map(c => ({ ...c, messages: Array.isArray(c.messages) ? c.messages.filter(m => m && typeof m.text === 'string').slice(-100) : [] })) : [],
-      callLog: Array.isArray(saved.callLog) ? saved.callLog.filter(c => c && typeof c.name === 'string').slice(0, 30) : [],
-      photos: Array.isArray(saved.photos) ? saved.photos.filter(p => p && typeof p.dataUrl === 'string').slice(0, 20) : [],
-      musicTracks: Array.isArray(saved.musicTracks) ? saved.musicTracks.filter(t => t && typeof t.title === 'string').slice(0, 30) : [],
+      whatsappChats: Array.isArray(saved.whatsappChats) ? saved.whatsappChats.filter(c => c && typeof c.name === 'string' && /^05\d{8}$/.test(c.phone || '')).slice(0, 30).map(c => ({...c, messages: Array.isArray(c.messages) ? c.messages.filter(m => m && typeof m.text === 'string').slice(-100) : []})) : [],
+      photos: Array.isArray(saved.photos) ? saved.photos.filter(p => p && typeof p.dataUrl === 'string' && p.dataUrl.startsWith('data:image/')).slice(0, 20) : [],
+      musicTracks: Array.isArray(saved.musicTracks) ? saved.musicTracks.filter(t => t && typeof t.title === 'string' && (typeof t.dataUrl === 'string' && t.dataUrl.startsWith('data:audio/') || typeof t.url === 'string')).slice(0, 30).map(t => ({title:t.title,url:typeof t.url === 'string' ? t.url : '',dataUrl:typeof t.dataUrl === 'string' && t.dataUrl.startsWith('data:audio/') ? t.dataUrl : '',at:Number(t.at)||Date.now()})) : [],
       marketItems: Array.isArray(saved.marketItems) ? saved.marketItems.filter(i => i && typeof i.name === 'string').slice(0, 40) : [],
       missionsList: Array.isArray(saved.missionsList) ? saved.missionsList.filter(m => m && typeof m.title === 'string').slice(0, 30) : [],
       mails: Array.isArray(saved.mails) ? saved.mails.filter(m => m && typeof m.subject === 'string').slice(0, 30) : [],
-      mapPins: Array.isArray(saved.mapPins) ? saved.mapPins.filter(p => p && typeof p.name === 'string' && Number.isFinite(p.lat) && Number.isFinite(p.lng)).slice(0, 80) : [],
-      aiChats: {
-        chatgpt: Array.isArray(saved.aiChats?.chatgpt) ? saved.aiChats.chatgpt.filter(m => m && typeof m.text === 'string').slice(-80) : [],
-        grok: Array.isArray(saved.aiChats?.grok) ? saved.aiChats.grok.filter(m => m && typeof m.text === 'string').slice(-80) : []
-      }
+      mapPins: Array.isArray(saved.mapPins) ? saved.mapPins.filter(p => p && typeof p.name === 'string' && Number.isFinite(p.lat) && Number.isFinite(p.lng)).slice(0, 80) : []
     };
-  } catch {
-    return clone(defaultState);
-  }
+  } catch { return clone(defaultState); }
 }
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -134,12 +125,6 @@ function applyWallpaper() {
   }
   const wallpaper = wallpaperPresets[state.wallpaper] || wallpaperPresets[defaultState.wallpaper];
   document.documentElement.style.setProperty('--home-wallpaper', wallpaper.background);
-}
-function wallpaperPreviewStyle() {
-  if (state.wallpaper === 'custom' && state.customWallpaper) {
-    return `center / cover no-repeat url("${state.customWallpaper}")`;
-  }
-  return (wallpaperPresets[state.wallpaper] || wallpaperPresets[defaultState.wallpaper]).background;
 }
 function parseTikTokVideoUrl(value) {
   try {
@@ -193,17 +178,13 @@ function resetDemo() {
 }
 function apiMessage(code) {
   return ({
-    service_not_configured: 'إعداد الاتصال لم يكتمل بعد.',
-    game_data_unavailable: 'تعذر قراءة قاعدة البوت؛ لم نعرض بيانات بديلة.',
-    authentication_required: 'سجّل دخول Discord أولًا.',
-    character_not_accepted: 'هذه الشخصية غير مقبولة أو لم تعد متاحة.',
-    phone_not_owned: 'ما عندك شريحة لهذه الشخصية. اشترِها أولًا.',
-    sim_not_owned: 'لا توجد شريحة لهذه الشخصية بعد.',
-    insufficient_cash: 'الكاش غير كافٍ لشراء الشريحة (500).',
-    sim_purchase_not_configured: 'شراء الشريحة يحتاج إعداد صلاحية الكتابة الآمنة لقاعدة البوت.',
-    same_origin_required: 'أعد تحميل الموقع ثم حاول شراء الشريحة من الصفحة نفسها.',
-    character_not_selected: 'اختر شخصية مقبولة أولًا.',
-    invalid_character: 'اختيار الشخصية غير صالح.'
+    service_not_configured: 'إعداد الاتصال لم يكتمل بعد.', game_data_unavailable: 'تعذر قراءة قاعدة البوت؛ لم نعرض بيانات بديلة.',
+    authentication_required: 'سجّل دخول Discord أولًا.', character_not_accepted: 'هذه الشخصية غير مقبولة أو لم تعد متاحة.',
+    phone_not_owned: 'ما عندك شريحة لهذه الشخصية. اشترِها أولًا.', sim_not_owned: 'لا توجد شريحة لهذه الشخصية بعد.',
+    insufficient_cash: 'الكاش غير كافٍ لشراء الشريحة (500).', sim_purchase_not_configured: 'شراء الشريحة يحتاج إعداد صلاحية الكتابة الآمنة لقاعدة البوت.',
+    same_origin_required: 'أعد تحميل الموقع ثم حاول شراء الشريحة من الصفحة نفسها.', sim_record_invalid: 'سجل الشريحة لهذه الشخصية يحتاج مراجعة إدارة السيرفر.',
+    purchase_conflict: 'تغير الرصيد أو حالة الشريحة أثناء الطلب. حدّث الصفحة وتحقق من البوت.', invalid_sim_response: 'لم يصل رقم شريحة صالح من الخادم.',
+    character_not_selected: 'اختر شخصية مقبولة أولًا.', invalid_character: 'اختيار الشخصية غير صالح.'
   })[code] || 'تعذر إكمال الطلب. حاول لاحقًا.';
 }
 async function apiRequest(path, options = {}) {
@@ -282,7 +263,7 @@ async function loadAccount() {
   const params = new URLSearchParams(location.search);
   const authStatus = params.get('auth');
   if (authStatus) {
-    const message = authStatus === 'success' ? 'تم تسجيل الدخول والتحقق من Discord.' : apiMessage(authStatus === 'not_configured' ? 'service_not_configured' : 'request_failed');
+    const message = authStatus === 'success' ? 'تم تسجيل الدخول والتحقق من Discord.' : (({ not_configured: 'إعدادات السيرفر ناقصة.', state_error: 'خطأ state_error: الجلسة ما انحفظت. افتح الموقع في Safari وحاول من جديد.', exchange_error: 'خطأ exchange_error: ديسكورد رفض الـ Client Secret أو رابط الرجوع.', identity_error: 'خطأ identity_error: ما قدرنا نقرأ حسابك.', cancelled: 'خطأ cancelled: انلغى التفويض.' })[authStatus] || 'خطأ دخول غير معروف.') + (params.get('why') ? ` (${params.get('why')})` : '');
     showToast(message);
     history.replaceState({}, '', location.pathname);
   }
@@ -296,15 +277,16 @@ async function chooseCharacter() {
     });
     selectedCharacter = result.character;
     rpData = null;
-    $('#selectedName').textContent = selectedCharacter.first;
-    setSimUi(Boolean(result.phoneAccess));
-    if (result.phoneAccess) void loadOwnedSimNumber();
+    $('#selectedName').textContent = selectedCharacter.first || selectedCharacter.fullName || 'شخصيتك';
+    setSimUi(Boolean(result.phoneAccess), selectedCharacter.phoneNumber || '');
+    if (result.phoneAccess && !selectedCharacter.phoneNumber) void loadOwnedSimNumber();
     showScreen('unlockScreen');
   } catch (error) {
     showToast(apiMessage(error.message));
   }
 }
 function setSimUi(owned, phoneNumber = '') {
+  const validNumber = typeof phoneNumber === 'string' && /^05\d{8}$/.test(phoneNumber);
   const status = $('#simStatus');
   const numberWrap = $('#simOwnedNumber');
   const number = $('#simNumber');
@@ -315,10 +297,10 @@ function setSimUi(owned, phoneNumber = '') {
     buyButton.disabled = Boolean(owned);
     buyButton.textContent = owned ? 'تم شراء الشريحة' : 'شراء الشريحة بـ500';
   }
-  if (numberWrap) numberWrap.hidden = !owned || !phoneNumber;
-  if (number && phoneNumber) number.textContent = phoneNumber;
+  if (numberWrap) numberWrap.hidden = !owned || !validNumber;
+  if (number && validNumber) number.textContent = phoneNumber;
   if (status) status.textContent = owned
-    ? (phoneNumber ? 'الشريحة مملوكة لهذه الشخصية؛ رقمها محفوظ في سجل البوت.' : 'الشريحة مملوكة لهذه الشخصية. جارٍ تحميل رقمها…')
+    ? (validNumber ? 'الشريحة مملوكة لهذه الشخصية؛ رقمها محفوظ في سجل البوت.' : 'الشريحة مملوكة لهذه الشخصية؛ جارٍ تحميل رقمها من الخادم.')
     : 'السعر 500 من كاش الشخصية المقبولة. الرقم فريد ويبدأ بـ05.';
 }
 async function loadOwnedSimNumber() {
@@ -326,7 +308,8 @@ async function loadOwnedSimNumber() {
     const data = await apiRequest('/api/phone/access');
     if (data.canOpen && data.phoneNumber) setSimUi(true, data.phoneNumber);
   } catch {
-    setSimUi(true);
+    const status = $('#simStatus');
+    if (status) status.textContent = 'تحققت ملكية الشريحة، لكن تعذر تحميل رقمها الآن.';
   }
 }
 async function purchaseSim() {
@@ -336,11 +319,9 @@ async function purchaseSim() {
   if (button) { button.disabled = true; button.textContent = 'جارٍ الشراء…'; }
   if (status) status.textContent = 'نتحقق من الشخصية والرصيد لدى خادم البوت…';
   try {
-    const result = await apiRequest('/api/sim/purchase', {
-      method: 'POST',
-      body: JSON.stringify({})
-    });
-    setSimUi(true, result.phoneNumber || '');
+    const result = await apiRequest('/api/sim/purchase', { method: 'POST', body: JSON.stringify({}) });
+    if (typeof result.phoneNumber !== 'string' || !/^05\d{8}$/.test(result.phoneNumber)) throw new Error('invalid_sim_response');
+    setSimUi(true, result.phoneNumber);
     showToast(result.alreadyOwned ? 'الشريحة موجودة مسبقًا' : `تم شراء الشريحة · ${result.phoneNumber}`);
   } catch (error) {
     const message = apiMessage(error.message);
@@ -391,6 +372,16 @@ function empty(title, description, iconId = 'southking') {
 function appHead(title, subtitle) {
   return `<h1 class="app-title">${escapeHTML(title)}</h1><p class="app-subtitle">${escapeHTML(subtitle)}</p>`;
 }
+function officialServiceCard(id, buttonText = '') {
+  const service = officialServices[id];
+  if (!service) return '';
+  const label = buttonText || `فتح ${service.name} الرسمي`;
+  return `<section class="official-service-card"><div class="official-service-heading">${appIcon(id, 'official-service-icon')}<span><b>${escapeHTML(service.name)}</b><small>الخدمة الأصلية · تفتح في تبويب جديد</small></span></div><p>${escapeHTML(service.detail)}</p><a class="official-service-link" href="${service.url}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} <span aria-hidden="true">↗</span></a></section>`;
+}
+function aiServiceScreen(id) {
+  const service = officialServices[id];
+  return `${appHead(appById[id].name, 'خدمة ذكاء اصطناعي رسمية')}${officialServiceCard(id)}<p class="store-disclaimer">لن نعرض ردودًا مصطنعة: المحادثة تتم على موقع المزود الرسمي. قد تحتاج تسجيل الدخول إلى حسابك لدى المزود.</p>`;
+}
 function unavailableApp(title, description) {
   return `${appHead(title, 'الخدمة غير متصلة')}<div class="empty-state"><strong>الميزة غير مفعّلة</strong><p>${escapeHTML(description)}</p></div>`;
 }
@@ -414,22 +405,14 @@ function renderStore(query = '') {
   if (list) list.innerHTML = filtered.length ? filtered.map(catalogCard).join('') : empty('ما لقينا تطبيق', 'جرّب اسمًا ثانيًا في البحث.', 'appstore');
 }
 function storeScreen() {
-  return `${appHead('App Store', 'تطبيقات ساوث كينق')}<div class="store-feature">${appIcon('appstore', 'store-feature-icon')}<div><span>رتّب شاشة جوالك</span><b>أضف أو أزل أيقونات الموقع</b><small>حفظ محلي لإعدادات واجهة الموقع</small></div></div><label class="store-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.2 4.2"/></svg><input id="appStoreSearch" type="search" placeholder="ابحث عن تطبيق" autocomplete="off" /></label><div class="store-section-heading"><b>التطبيقات</b><span>ساوث كينق</span></div><div class="store-catalog" id="storeCatalog"></div><p class="store-disclaimer">إضافة الأيقونة تغيّر شاشة هذا الموقع فقط؛ لا تثبّت تطبيق iOS مستقلًا ولا تتصل بمتجر Apple الرسمي.</p>`;
+  return `${appHead('App Store', 'تطبيقات ساوث كينق')}<div class="store-feature">${appIcon('appstore', 'store-feature-icon')}<div><span>رتّب شاشة جوالك</span><b>أضف أو أزل أيقونات الموقع</b><small>حفظ محلي لإعدادات واجهة الموقع</small></div></div><label class="store-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.2 4.2"/></svg><input id="appStoreSearch" type="search" placeholder="ابحث عن تطبيق" autocomplete="off" /></label><div class="store-section-heading"><b>التطبيقات</b><span>ساوث كينق</span></div><div class="store-catalog" id="storeCatalog"></div><p class="store-disclaimer">الأيقونات تُضاف إلى واجهة الموقع فقط. روابط التطبيقات الأصلية تفتح خدماتها الرسمية وتحتاج حساباتك لدى مزوديها.</p>`;
 }
 function settingsScreen() {
   const options = Object.entries(wallpaperPresets).map(([id, preset]) => `<button class="wallpaper-choice" type="button" data-wallpaper="${id}" aria-pressed="${state.wallpaper === id}"><span class="wallpaper-swatch" style="background:${preset.background}"></span><span>${preset.label}</span></button>`).join('');
   const name = selectedCharacter?.fullName || [selectedCharacter?.first, selectedCharacter?.last].filter(Boolean).join(' ') || 'لا توجد شخصية محددة';
   const connected = Boolean(accountData?.authenticated);
   const customActive = state.wallpaper === 'custom' && state.customWallpaper;
-  const phoneNumber = selectedCharacter?.phoneNumber || rpData?.phoneNumber || '';
-  return `${appHead('Settings', 'إعدادات iPhone في ساوث كينق')}<div class="profile-strip"><span class="profile-avatar">${escapeHTML(name.charAt(0) || 'ش')}</span><span><b>${escapeHTML(name)}</b><small>${escapeHTML(selectedCharacter?.job || 'شخصية مقبولة من البوت')}</small></span></div><section class="wallpaper-section" aria-label="اختيار خلفية الشاشة"><div class="wallpaper-heading"><b>خلفية الشاشة</b><small>اختر جاهزة أو ارفع صورتك</small></div><div class="wallpaper-preview" style="background:${wallpaperPreviewStyle()}"><span>معاينة الخلفية</span></div><div class="wallpaper-grid" role="group" aria-label="الخلفيات المتاحة">${options}</div><div class="wallpaper-upload-row"><label class="file-upload-btn"><input id="wallpaperUploadInput" type="file" accept="image/*" hidden /><span>⬆ رفع خلفية من جهازك</span></label>${customActive ? '<button type="button" class="subtle-button" id="clearCustomWallpaper">إزالة صورتي</button>' : ''}</div><p class="wallpaper-storage-note">الصورة تُحفظ على هذا المتصفح فقط (حد تقريبي 2.5 ميجا). لم تُفعّل مزامنة iCloud.</p></section><div class="settings-section"><div class="setting-row"><span>تاريخ الميلاد</span><small>${escapeHTML(selectedCharacter?.birthday || '—')}</small></div><div class="setting-row"><span>رقم الشريحة</span><small dir="ltr">${escapeHTML(phoneNumber || 'لا توجد شريحة')}</small></div><div class="setting-row"><span>حساب Discord</span><small>${connected ? escapeHTML(accountData.user?.name || 'متصل') : 'غير متصل'}</small></div><div class="setting-row"><span>مزامنة iCloud</span><small>غير مفعّلة</small></div><div class="setting-row"><span>ملكية الجهاز</span><small>بانتظار تحديد شرط البوت</small></div></div><div class="settings-help"><b>إضافة ساوث كينق إلى iPhone</b><p>من Safari اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية»، وبعدها فعّل «فتح كتطبيق ويب» واضغط «إضافة».</p></div><button class="app-action" data-demo-action="switch">تغيير الشخصية</button><button class="app-action" data-demo-action="logout">تسجيل الخروج من Discord</button><p class="store-disclaimer">تطبيقات الموقع ليست تطبيقات iOS مستقلة، وiCloud غير متصل.</p>`;
-}
-function characterDisplayName() {
-  return selectedCharacter?.fullName || [selectedCharacter?.first, selectedCharacter?.last].filter(Boolean).join(' ') || 'مواطن';
-}
-function formatTime(ts) {
-  try { return new Intl.DateTimeFormat('ar-SA', { hour: '2-digit', minute: '2-digit' }).format(new Date(ts)); }
-  catch { return ''; }
+  return `${appHead('Settings', 'إعدادات iPhone في ساوث كينق')}<div class="profile-strip"><span class="profile-avatar">${escapeHTML(name.charAt(0) || 'ش')}</span><span><b>${escapeHTML(name)}</b><small>${escapeHTML(selectedCharacter?.job || 'شخصية مقبولة من البوت')}</small></span></div><section class="wallpaper-section" aria-label="اختيار خلفية الشاشة"><div class="wallpaper-heading"><b>خلفية الشاشة</b><small>اختر جاهزة أو ارفع صورتك</small></div><div class="wallpaper-preview" style="background:${wallpaperPreviewStyle()}"><span>معاينة الخلفية</span></div><div class="wallpaper-grid" role="group" aria-label="الخلفيات المتاحة">${options}</div><div class="wallpaper-upload-row"><label class="file-upload-btn"><input id="wallpaperUploadInput" type="file" accept="image/*" hidden /><span>⬆ رفع خلفية من جهازك</span></label>${customActive ? '<button type="button" class="subtle-button" id="clearCustomWallpaper">إزالة صورتي</button>' : ''}</div><p class="wallpaper-storage-note">الصورة تُحفظ على هذا المتصفح فقط (حد تقريبي 2.5 ميجا). لم تُفعّل مزامنة iCloud.</p></section><div class="settings-section"><div class="setting-row"><span>تاريخ الميلاد</span><small>${escapeHTML(selectedCharacter?.birthday || '—')}</small></div><div class="setting-row"><span>حساب Discord</span><small>${connected ? escapeHTML(accountData.user?.name || 'متصل') : 'غير متصل'}</small></div><div class="setting-row"><span>مزامنة iCloud</span><small>غير مفعّلة</small></div><div class="setting-row"><span>ملكية الجهاز</span><small>بانتظار تحديد شرط البوت</small></div></div><div class="settings-help"><b>إضافة ساوث كينق إلى iPhone</b><p>من Safari اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية»، وبعدها فعّل «فتح كتطبيق ويب» واضغط «إضافة».</p></div><button class="app-action" data-demo-action="switch">تغيير الشخصية</button><button class="app-action" data-demo-action="logout">تسجيل الخروج من Discord</button><p class="store-disclaimer">تطبيقات الموقع ليست تطبيقات iOS مستقلة، وiCloud غير متصل.</p>`;
 }
 function tiktokScreen() {
   const linkVideos = state.tiktokVideos.map(parseTikTokVideoUrl).filter(Boolean);
@@ -437,13 +420,28 @@ function tiktokScreen() {
   const localCards = local.map((video, index) => `<article class="tiktok-video-card"><div class="tiktok-player-frame"><video class="tiktok-player local-video" src="${video.dataUrl}" controls playsinline></video></div><div class="tiktok-video-actions"><span>${escapeHTML(video.name || 'فيديو محلي')}</span><button type="button" data-remove-local="${index}">إزالة</button></div></article>`).join('');
   const linkCards = linkVideos.map(video => `<article class="tiktok-video-card"><div class="tiktok-player-frame"><iframe class="tiktok-player" src="https://www.tiktok.com/player/v1/${video.id}?controls=1&description=1" title="فيديو TikTok رقم ${video.id}" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="tiktok-video-actions"><a href="${escapeHTML(video.url)}" target="_blank" rel="noopener noreferrer">فتح في TikTok</a><button type="button" data-remove-tiktok="${video.id}">إزالة</button></div></article>`).join('');
   const feed = (localCards + linkCards) || empty('أضف أول مقطع', 'ارفع فيديو من جهازك أو الصق رابط TikTok عام.', 'tiktok');
-  return `${appHead('TikTok', 'مقاطعك على الجهاز')}<div class="rp-panel"><label class="file-upload-btn"><input id="localVideoInput" type="file" accept="video/*" hidden /><span>⬆ رفع فيديو من جهازك</span></label><p class="hint-line">الحد الأقصى تقريباً 3 ميجا لكل فيديو · يُحفظ على هذا المتصفح فقط</p></div><form class="tiktok-add-form" id="tiktokAddForm"><label class="tiktok-url-field" for="tiktokUrlInput">أو رابط فيديو TikTok<input id="tiktokUrlInput" name="url" type="url" inputmode="url" placeholder="https://www.tiktok.com/@.../video/..." autocomplete="url" /></label><button class="app-action" type="submit">＋ إضافة من رابط</button></form><div class="tiktok-feed">${feed}</div>`;
+  return `${appHead('TikTok', 'مقاطع عامة من الخدمة الأصلية')} ${officialServiceCard('tiktok', 'فتح TikTok الحقيقي')}<div class="rp-panel"><label class="file-upload-btn"><input id="localVideoInput" type="file" accept="video/*" hidden /><span>⬆ رفع فيديو من جهازك</span></label><p class="hint-line">الحد الأقصى تقريباً 3 ميجا لكل فيديو · يُحفظ على هذا المتصفح فقط</p></div><form class="tiktok-add-form" id="tiktokAddForm"><label class="tiktok-url-field" for="tiktokUrlInput">أو رابط فيديو TikTok<input id="tiktokUrlInput" name="url" type="url" inputmode="url" placeholder="https://www.tiktok.com/@.../video/..." autocomplete="url" /></label><button class="app-action" type="submit">＋ إضافة من رابط</button></form><div class="tiktok-feed">${feed}</div>`;
 }
+let gtaMapInstance = null;
+let gtaMapLayer = null;
+let pendingPinLatLng = null;
+let mapAddMode = false;
+const GTA_TILES = { atlas:'https://cdn.jsdelivr.net/gh/Trusted-Studios/mapStyles@main/styleAtlas/{z}/{x}/{y}.jpg', sat:'https://cdn.jsdelivr.net/gh/Trusted-Studios/mapStyles@main/styleSatelite/{z}/{x}/{y}.jpg', grid:'https://cdn.jsdelivr.net/gh/Trusted-Studios/mapStyles@main/styleGrid/{z}/{x}/{y}.jpg' };
+function characterDisplayName() {
+  return selectedCharacter?.fullName || [selectedCharacter?.first, selectedCharacter?.last].filter(Boolean).join(' ') || 'مواطن';
+}
+
+function formatTime(ts) {
+  try { return new Intl.DateTimeFormat('ar-SA', { hour: '2-digit', minute: '2-digit' }).format(new Date(ts)); }
+  catch { return ''; }
+}
+
 function xScreen() {
   const tweets = state.tweets || [];
   const list = tweets.length ? tweets.map((t, i) => `<article class="tweet-card"><header><b>${escapeHTML(t.author || characterDisplayName())}</b><small>${formatTime(t.at)}</small></header><p>${escapeHTML(t.text)}</p><button type="button" class="tweet-delete" data-remove-tweet="${i}">حذف</button></article>`).join('') : empty('ما فيه تغريدات', 'اكتب أول تغريدة لشخصية الـ RP.', 'x');
-  return `${appHead('X', 'تغريدات RP محلية')}<form class="compose-form" id="tweetForm"><textarea id="tweetText" rows="3" maxlength="280" placeholder="ماذا يحدث في المدينة؟" required></textarea><div class="compose-bar"><small id="tweetCount">٠ / ٢٨٠</small><button class="app-action" type="submit">تغريد</button></div></form><div class="tweet-feed">${list}</div><p class="store-disclaimer">التغريدات تُحفظ على هذا المتصفح فقط وليست على منصة X الحقيقية.</p>`;
+  return `${appHead('X', 'تغريدات RP محلية')} ${officialServiceCard('x', 'فتح X الحقيقي')}<form class="compose-form" id="tweetForm"><textarea id="tweetText" rows="3" maxlength="280" placeholder="ماذا يحدث في المدينة؟" required></textarea><div class="compose-bar"><small id="tweetCount">٠ / ٢٨٠</small><button class="app-action" type="submit">تغريد</button></div></form><div class="tweet-feed">${list}</div><p class="store-disclaimer">التغريدات داخل ساوث كينق محلية لهذه الشخصية؛ استخدم الرابط أعلاه لموجز X الحقيقي.</p>`;
 }
+
 function messagesScreen() {
   const chats = state.chats || [];
   const list = chats.length ? chats.map((c, i) => {
@@ -452,32 +450,309 @@ function messagesScreen() {
   }).join('') : empty('ما فيه محادثات', 'ابدأ محادثة RP جديدة بالاسم.', 'messages');
   return `${appHead('Messages', 'رسائل RP')}<form class="compose-form" id="newChatForm"><input id="chatNameInput" type="text" maxlength="40" placeholder="اسم جهة الاتصال" required /><button class="app-action" type="submit">＋ محادثة جديدة</button></form><div class="chat-list">${list}</div>`;
 }
+
 function chatThreadScreen(index) {
   const chat = state.chats?.[index];
   if (!chat) return messagesScreen();
   const msgs = (chat.messages || []).map(m => `<div class="bubble ${m.mine ? 'mine' : 'theirs'}"><p>${escapeHTML(m.text)}</p><small>${formatTime(m.at)}</small></div>`).join('') || '<p class="hint-line">ابدأ المحادثة...</p>';
   return `${appHead(chat.name, 'محادثة RP')}<button type="button" class="subtle-button" data-back-chats>→ كل المحادثات</button><div class="chat-thread" id="chatThread">${msgs}</div><form class="compose-form row-form" id="sendMessageForm" data-chat-index="${index}"><input id="messageInput" type="text" maxlength="400" placeholder="اكتب رسالة..." required autocomplete="off" /><button class="app-action" type="submit">إرسال</button></form>`;
 }
+
 function phoneScreen() {
-  const log = state.callLog || [];
-  const list = log.length ? log.map(c => `<div class="call-row"><span class="chat-avatar">${escapeHTML((c.name || '?').charAt(0))}</span><span class="chat-meta"><b>${escapeHTML(c.name)}</b><small>${c.type === 'out' ? 'طلب اتصال مسجل' : 'وارد'} · ${formatTime(c.at)}</small></span></div>`).join('') : empty('لا توجد طلبات اتصال', 'ميزة المكالمات الفعلية مؤجلة.', 'phone');
-  return `${appHead('Phone', 'مكالمات RP · قيد التطوير')}<form class="compose-form" id="callForm"><input id="callNameInput" type="text" maxlength="40" placeholder="اسم الشخصية" required /><button class="app-action" type="submit">حفظ طلب اتصال</button></form><div class="call-list">${list}</div><p class="store-disclaimer">المكالمات الفعلية مؤجلة كما طلبت؛ هذا النموذج يسجل الطلب محليًا فقط ولا يبدأ اتصالًا.</p>`;
+  return `${appHead('Phone', 'المكالمات الفعلية مؤجلة')}<div class="deferred-call-card"><strong>ميزة المكالمات قيد التأجيل</strong><p>لن يبدأ هذا التطبيق اتصالًا أو يسجل مكالمة وهمية. سنضيف مكالمات RP بين اللاعبين عند تجهيز خدمة الاتصال في الخادم.</p></div>`;
 }
+
 function whatsappScreen() {
   const chats = state.whatsappChats || [];
   const list = chats.length ? chats.map((chat, index) => {
-    const last = chat.messages?.at(-1)?.text || 'ابدأ محادثة RP';
+    const last = chat.messages?.at(-1)?.text || 'ابدأ المحادثة';
     return `<article class="wa-chat-row"><button type="button" class="wa-chat-open" data-open-whatsapp-chat="${index}"><span class="wa-avatar">${escapeHTML((chat.name || '?').charAt(0))}</span><span class="wa-chat-copy"><b>${escapeHTML(chat.name)}</b><small dir="ltr">${escapeHTML(chat.phone)}</small><small class="wa-last-message">${escapeHTML(last)}</small></span><time>${formatTime(chat.at || Date.now())}</time></button><button type="button" class="wa-delete" data-remove-whatsapp-chat="${index}" aria-label="حذف محادثة ${escapeHTML(chat.name)}">×</button></article>`;
-  }).join('') : empty('ما فيه محادثات', 'أضف جهة اتصال برقم شريحة RP لبدء محادثة.', 'whatsapp');
-  return `${appHead('WhatsApp', 'مراسلة شخصيات ساوث كينق')}<div class="wa-identity"><span>رقمك</span><strong dir="ltr">${escapeHTML(selectedCharacter?.phoneNumber || rpData?.phoneNumber || 'اشترِ شريحة أولًا')}</strong></div><form class="wa-new-chat" id="newWhatsappChatForm"><input id="waContactName" type="text" maxlength="40" placeholder="اسم الشخصية" required /><input id="waContactPhone" type="tel" inputmode="numeric" pattern="05[0-9]{8}" maxlength="10" placeholder="رقم الشريحة 05xxxxxxxx" required dir="ltr" /><button class="app-action" type="submit">＋ محادثة جديدة</button></form><div class="wa-chat-list">${list}</div><p class="store-disclaimer">المحادثات محفوظة على هذا الجهاز حاليًا. إرسال الرسائل بين لاعبين يحتاج تفعيل خدمة الرسائل في خادم RP.</p>`;
+  }).join('') : empty('ابدأ محادثة RP', 'أضف اسمًا ورقم شريحة للشخصية.', 'whatsapp');
+  const ownNumber = selectedCharacter?.phoneNumber || rpData?.phoneNumber || '';
+  return `${appHead('WhatsApp', 'WhatsApp الأصلي ومحادثات RP منفصلة')} ${officialServiceCard('whatsapp', 'فتح WhatsApp Web الرسمي')}<div class="wa-identity"><span>رقم شخصية RP</span><strong dir="ltr">${escapeHTML(ownNumber || 'لا توجد شريحة')}</strong></div><form class="wa-new-chat" id="newWhatsappChatForm"><input id="waContactName" type="text" maxlength="40" placeholder="اسم الشخصية" required /><input id="waContactPhone" type="tel" inputmode="numeric" pattern="05[0-9]{8}" maxlength="10" placeholder="رقم الشريحة 05xxxxxxxx" required dir="ltr" /><button class="app-action" type="submit">＋ إضافة محادثة RP</button></form><div class="wa-chat-list">${list}</div><p class="store-disclaimer">المحادثات المحلية لا تُرسل إلى WhatsApp ولا تصل للاعبين الآخرين؛ افتح WhatsApp Web الرسمي من البطاقة أعلاه.</p>`;
 }
+
 function whatsappThreadScreen(index) {
   const chat = state.whatsappChats?.[index];
   if (!chat) return whatsappScreen();
-  const messages = chat.messages?.length
-    ? chat.messages.map(message => `<div class="wa-bubble ${message.mine ? 'mine' : 'theirs'}"><p>${escapeHTML(message.text)}</p><small>${formatTime(message.at)}</small></div>`).join('')
-    : '<p class="wa-thread-empty">ابدأ محادثة RP...</p>';
-  return `${appHead(chat.name, `WhatsApp · ${escapeHTML(chat.phone)}`)}<button type="button" class="subtle-button wa-back" data-back-whatsapp>→ كل المحادثات</button><div class="wa-thread" id="waThread">${messages}</div><form class="wa-compose" id="sendWhatsappMessageForm" data-chat-index="${index}"><input id="waMessageInput" type="text" maxlength="1000" placeholder="اكتب رسالة..." autocomplete="off" required /><button type="submit" aria-label="إرسال الرسالة">إرسال</button></form>`;
+  const messages = (chat.messages || []).map(message => `<div class="wa-bubble ${message.mine ? 'mine' : 'theirs'}"><p>${escapeHTML(message.text)}</p><small>${formatTime(message.at)}</small></div>`).join('') || '<p class="wa-thread-empty">اكتب أول رسالة RP...</p>';
+  return `${appHead(chat.name, `WhatsApp · ${escapeHTML(chat.phone)}`)}<button type="button" class="subtle-button wa-back" data-back-whatsapp>→ المحادثات</button><div class="wa-thread" id="waThread">${messages}</div><form class="wa-compose" id="sendWhatsappMessageForm" data-chat-index="${index}"><input id="waMessageInput" type="text" maxlength="1000" placeholder="اكتب رسالة..." autocomplete="off" required /><button type="submit">إرسال</button></form>`;
+}
+
+function walletScreen() {
+  if (rpData) {
+    return `${appHead('Wallet', 'رصيد الشخصية من البوت')}<div class="wallet-balance"><small>النقد</small><strong>${toArabicNumber(rpData.balance.cash)} <small>ر.م</small></strong><span>الرصيد البنكي: ${toArabicNumber(rpData.balance.bank)} ر.م</span></div><p class="store-disclaimer">عرض رصيد RP للقراءة فقط.</p>`;
+  }
+  return `${appHead('Wallet', 'المحفظة')}<div class="wallet-balance"><small>النقد</small><strong>— <small>ر.م</small></strong><span>الرصيد البنكي: —</span></div><p class="store-disclaimer">اربط الشخصية من البوت لعرض الرصيد الحقيقي.</p>`;
+}
+
+function cameraScreen() {
+  return `${appHead('Camera', 'التقاط صورة')}<div class="camera-box"><video id="cameraPreview" autoplay playsinline muted></video><canvas id="cameraCanvas" hidden></canvas></div><div class="compose-bar"><button class="app-action" type="button" id="startCameraBtn">تشغيل الكاميرا</button><button class="app-action" type="button" id="snapPhotoBtn">التقاط</button></div><p class="store-disclaimer">الصور تُحفظ محلياً في تطبيق Photos على هذا المتصفح.</p>`;
+}
+
+function photosScreen() {
+  const photos = state.photos || [];
+  const grid = photos.length
+    ? `<div class="photo-grid">${photos.map((p, i) => `<figure class="photo-item"><img src="${p.dataUrl}" alt="صورة" /><button type="button" data-remove-photo="${i}">حذف</button></figure>`).join('')}</div>`
+    : empty('ما فيه صور', 'التقط من Camera أو ارفع صورة.', 'photos');
+  return `${appHead('Photos', 'معرض الصور')}<label class="file-upload-btn"><input id="photoUploadInput" type="file" accept="image/*" hidden /><span>⬆ رفع صورة</span></label><div style="margin-top:12px">${grid}</div>`;
+}
+
+function mapsScreen() {
+  const pins = state.mapPins || [];
+  const list = pins.length
+    ? pins.map((p, i) => `<button type="button" class="chat-row" data-focus-pin="${i}"><span class="chat-avatar">${escapeHTML((p.category || '📍').charAt(0))}</span><span class="chat-meta"><b>${escapeHTML(p.name)}</b><small>${escapeHTML(p.category || 'موقع')} · ${p.lat.toFixed(0)}, ${p.lng.toFixed(0)}</small></span><span class="pin-del" data-remove-pin="${i}">حذف</span></button>`).join('')
+    : '<p class="hint-line">اضغط على الخريطة لإضافة محل أو موقع.</p>';
+  return `${appHead('Maps', 'خريطة لوس سانتوس')}<div class="map-toolbar"><select id="mapStyleSelect"><option value="atlas">Atlas</option><option value="sat">Satellite</option><option value="grid">Grid</option></select><button type="button" class="app-action" id="mapAddModeBtn">＋ وضع التحديد</button></div><div id="gtaMap" class="gta-map"></div><form class="compose-form" id="pinForm" hidden><input id="pinName" type="text" maxlength="50" placeholder="اسم الموقع / المحل" required /><select id="pinCategory"><option>محل</option><option>مقهى</option><option>مطعم</option><option>كراج</option><option>مستشفى</option><option>شرطة</option><option>بنك</option><option>منزل</option><option>مهمة</option><option>أخرى</option></select><button class="app-action" type="submit">حفظ الموقع</button><button type="button" class="subtle-button" id="cancelPinBtn">إلغاء</button></form><div class="pin-list">${list}</div><p class="store-disclaimer">خريطة GTA V · اضغط على الخريطة لتحديد موقع. المواقع تُحفظ على هذا المتصفح.</p>`;
+}
+
+function mailScreen() {
+  const mails = state.mails || [];
+  const list = mails.length
+    ? mails.map((m, i) => `<article class="tweet-card"><header><b>${escapeHTML(m.subject)}</b><small>${formatTime(m.at)}</small></header><p>${escapeHTML(m.body)}</p><button type="button" class="tweet-delete" data-remove-mail="${i}">حذف</button></article>`).join('')
+    : empty('صندوق الوارد فاضي', 'اكتب رسالة RP جديدة.', 'mail');
+  return `${appHead('Mail', 'البريد')}<form class="compose-form" id="mailForm"><input id="mailSubject" type="text" maxlength="80" placeholder="الموضوع" required /><textarea id="mailBody" rows="3" maxlength="500" placeholder="نص الرسالة" required></textarea><button class="app-action" type="submit">إرسال للوارد</button></form><div class="tweet-feed">${list}</div>`;
+}
+
+function safeHttpsUrl(value) {
+  try { const url = new URL(String(value || '').trim()); return url.protocol === 'https:' ? url.href : ''; }
+  catch { return ''; }
+}
+
+function musicScreen(title) {
+  const tracks = state.musicTracks || [];
+  const list = tracks.length
+    ? tracks.map((track, index) => {
+      const url = safeHttpsUrl(track.url);
+      const directAudio = url && /\.(mp3|m4a|ogg|wav|aac)(?:$|[?#])/i.test(url);
+      const player = track.dataUrl
+        ? `<audio class="rp-audio" controls preload="none" src="${escapeHTML(track.dataUrl)}"></audio>`
+        : directAudio ? `<audio class="rp-audio" controls preload="none" src="${escapeHTML(url)}"></audio>`
+          : url ? `<a class="app-action" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">فتح المصدر</a>` : '<small>ملف محلي</small>';
+      return `<article class="market-card music-track"><div><b>${escapeHTML(track.title)}</b><small>${track.dataUrl ? 'ملف صوتي من الجهاز' : escapeHTML(url || 'محلي')}</small>${player}</div><button type="button" data-remove-track="${index}">حذف</button></article>`;
+    }).join('')
+    : empty('أضف موسيقى RP', 'ارفع ملف صوت أو رابط MP3 مباشر أو افتح مصدرًا عامًا.', title === 'Spotify' ? 'spotify' : 'music');
+  return `${appHead(title, 'Spotify الأصلي ومشغل RP محلي')} ${title === 'Spotify' ? officialServiceCard('spotify', 'فتح Spotify الحقيقي') : ''}<form class="compose-form" id="musicForm"><input id="trackTitle" type="text" maxlength="80" placeholder="اسم المقطع" required /><input id="trackUrl" type="url" inputmode="url" placeholder="رابط https لمقطع صوت أو YouTube" /><button class="app-action" type="submit">＋ إضافة رابط</button></form><label class="file-upload-btn"><input id="musicUploadInput" type="file" accept="audio/*" hidden /><span>رفع ملف صوتي من الجهاز (حتى 3 ميجا)</span></label><div class="market-list">${list}</div><p class="store-disclaimer">مشغل RP مستقل؛ فتح مكتبة Spotify الحقيقية من البطاقة أعلاه.</p>`;
+}
+
+function missionsScreen() {
+  const missions = state.missionsList || [];
+  const list = missions.length
+    ? missions.map((m, i) => `<div class="market-card"><div><b>${escapeHTML(m.title)}</b><small>${m.done ? '✓ مكتملة' : 'قيد التنفيذ'} · ${formatTime(m.at)}</small></div><div class="compose-bar"><button type="button" data-toggle-mission="${i}">${m.done ? 'إعادة فتح' : 'إكمال'}</button><button type="button" data-remove-mission="${i}">حذف</button></div></div>`).join('')
+    : empty('ما فيه مهام', 'أضف مهمة RP جديدة.', 'missions');
+  return `${appHead('Missions', 'مهام المدينة')}<form class="compose-form" id="missionForm"><input id="missionTitle" type="text" maxlength="100" placeholder="عنوان المهمة" required /><button class="app-action" type="submit">＋ إضافة مهمة</button></form><div class="market-list">${list}</div>`;
+}
+
+function buyItem(id) {
+  void id;
+  showToast('التداول غير متاح قبل ربط معاملة خادمية آمنة بالبوت.');
+}
+
+function listItem() {
+  showToast('لن نعرض أو ننقل عناصر اللعبة قبل تنفيذ ربط آمن بالبوت.');
+}
+
+function handleAction(action) {
+  if (action === 'sell') { listItem(); return; }
+  if (action === 'reset') {
+    state = clone(defaultState);
+    saveState();
+    applyWallpaper();
+    currentHomePage = 0;
+    renderHomeApps();
+    renderApp('settings');
+    showToast('أُعيدت تفضيلات واجهة الموقع فقط');
+    return;
+  }
+  if (action === 'switch') { showScreen('characterScreen'); return; }
+  if (action === 'logout') {
+    fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => {
+      accountData = null;
+      selectedCharacter = null;
+      rpData = null;
+      showScreen('characterScreen');
+      loadAccount();
+    });
+  }
+}
+
+$('#skipLoading').addEventListener('click', finishLoading);
+$('#continueCharacter').addEventListener('click', chooseCharacter);
+$('#buySim')?.addEventListener('click', purchaseSim);
+$('#backToCharacters').addEventListener('click', () => showScreen('characterScreen'));
+$('#enterPhone').addEventListener('click', async () => {
+  if (!selectedCharacter) return;
+  $('#enterPhone').disabled = true;
+  try {
+    const access = await apiRequest('/api/phone/access');
+    if (!access.canOpen) throw new Error(access.reason || 'phone_not_owned');
+    setSimUi(true, access.phoneNumber || '');
+    rpData = await apiRequest('/api/rp-data');
+    $('#homeName').textContent = selectedCharacter.first || selectedCharacter.fullName || 'شخصيتك';
+    $('#homeAvatar').textContent = (selectedCharacter.first || 'ش').charAt(0);
+    renderHomeApps();
+    showScreen('homeScreen');
+  } catch (error) {
+    showToast(apiMessage(error.message));
+    if (error.message === 'phone_not_owned' || error.message === 'sim_not_owned') setSimUi(false);
+    else setSimUi(true);
+  }
+});
+$('#resetDemo').addEventListener('click', resetDemo);
+$$('.character-card').forEach(card => card.addEventListener('click', () => {
+  $$('.character-card').forEach(other => { other.classList.remove('selected'); other.setAttribute('aria-pressed', 'false'); });
+  card.classList.add('selected');
+  card.setAttribute('aria-pressed', 'true');
+  selectedCharacter = characters[card.dataset.character];
+  $('#continueCharacter').disabled = false;
+}));
+document.body.addEventListener('click', event => {
+  const openButton = event.target.closest('[data-open-app]');
+  if (openButton) { openApp(openButton.dataset.openApp); return; }
+  const pageButton = event.target.closest('[data-home-page]');
+  if (pageButton) { currentHomePage = Number(pageButton.dataset.homePage) || 0; renderHomeApps(); return; }
+});
+$('#homeSearch').addEventListener('click', () => { openApp('appstore'); setTimeout(() => $('#appStoreSearch')?.focus(), 250); });
+$('#appBack').addEventListener('click', () => showScreen('homeScreen'));
+$('#profileButton').addEventListener('click', () => openApp('settings'));
+$('#homeScreen').addEventListener('touchstart', event => { swipeStartX = event.changedTouches[0]?.clientX ?? null; }, { passive: true });
+$('#homeScreen').addEventListener('touchend', event => {
+  if (swipeStartX == null) return;
+  const delta = (event.changedTouches[0]?.clientX ?? swipeStartX) - swipeStartX;
+  swipeStartX = null;
+  const installedCount = apps.filter(app => state.installedApps.includes(app.id)).length;
+  const pageCount = Math.max(1, Math.ceil(installedCount / 16));
+  if (Math.abs(delta) > 55 && pageCount > 1) {
+    currentHomePage = delta < 0 ? Math.min(pageCount - 1, currentHomePage + 1) : Math.max(0, currentHomePage - 1);
+    renderHomeApps();
+  }
+}, { passive: true });
+applyWallpaper();
+updateClock();
+setInterval(updateClock, 30000);
+loadingTimer = setTimeout(finishLoading, 2000);
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('service-worker.js').catch(() => {});
+}
+
+document.getElementById('discordLogin').addEventListener('click', startDiscordLogin);
+
+function setCustomWallpaper(dataUrl) {
+  state.customWallpaper = dataUrl;
+  state.wallpaper = 'custom';
+  try {
+    saveState();
+    applyWallpaper();
+    renderApp('settings');
+    showToast('تم تعيين خلفيتك');
+  } catch {
+    state.customWallpaper = null;
+    state.wallpaper = defaultState.wallpaper;
+    showToast('الصورة كبيرة على مساحة المتصفح — جرّب صورة أصغر');
+  }
+}
+
+function wallpaperPreviewStyle() {
+  if (state.wallpaper === 'custom' && state.customWallpaper) {
+    return `center / cover no-repeat url("${state.customWallpaper}")`;
+  }
+  return (wallpaperPresets[state.wallpaper] || wallpaperPresets[defaultState.wallpaper]).background;
+}
+
+function ensureLeaflet() {
+  return new Promise((resolve, reject) => {
+    if (window.L) return resolve(window.L);
+    if (!document.getElementById('leafletCss')) {
+      const link = document.createElement('link');
+      link.id = 'leafletCss';
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+    }
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.onload = () => resolve(window.L);
+    script.onerror = () => reject(new Error('leaflet_load_failed'));
+    document.head.appendChild(script);
+  });
+}
+
+function gtaCRS(L) {
+  const center_x = 117.3;
+  const center_y = 172.8;
+  const scale_x = 0.02072;
+  const scale_y = 0.0205;
+  return L.extend({}, L.CRS.Simple, {
+    projection: L.Projection.LonLat,
+    scale: zoom => Math.pow(2, zoom),
+    zoom: sc => Math.log(sc) / Math.LN2,
+    distance(a, b) {
+      const dx = b.lng - a.lng;
+      const dy = b.lat - a.lat;
+      return Math.sqrt(dx * dx + dy * dy);
+    },
+    transformation: new L.Transformation(scale_x, center_x, -scale_y, center_y),
+    infinite: true
+  });
+}
+
+function renderMapPins(L, map) {
+  if (!map._pinLayer) map._pinLayer = L.layerGroup().addTo(map);
+  map._pinLayer.clearLayers();
+  (state.mapPins || []).forEach((pin, index) => {
+    const marker = L.circleMarker([pin.lat, pin.lng], {
+      radius: 7,
+      color: '#fff',
+      weight: 2,
+      fillColor: '#4f6dff',
+      fillOpacity: 0.95
+    }).bindPopup(`<b>${escapeHTML(pin.name)}</b><br/>${escapeHTML(pin.category || '')}`);
+    marker.on('click', () => {
+      if (mapAddMode) return;
+    });
+    map._pinLayer.addLayer(marker);
+  });
+}
+
+async function initGtaMap() {
+  const el = document.getElementById('gtaMap');
+  if (!el) return;
+  try {
+    const L = await ensureLeaflet();
+    if (gtaMapInstance) {
+      gtaMapInstance.remove();
+      gtaMapInstance = null;
+    }
+    const crs = gtaCRS(L);
+    gtaMapInstance = L.map(el, {
+      crs,
+      minZoom: 1,
+      maxZoom: 5,
+      zoom: 2,
+      preference: 'center',
+      attributionControl: false
+    });
+    const style = $('#mapStyleSelect')?.value || 'atlas';
+    gtaMapLayer = L.tileLayer(GTA_TILES[style] || GTA_TILES.atlas, {
+      minZoom: 0,
+      maxZoom: 5,
+      noWrap: true,
+      id: 'gta-tiles'
+    }).addTo(gtaMapInstance);
+    // مركز تقريبي على المدينة
+    gtaMapInstance.setView([0, 0], 2);
+    renderMapPins(L, gtaMapInstance);
+    gtaMapInstance.on('click', e => {
+      if (!mapAddMode) return;
+      pendingPinLatLng = e.latlng;
+      const form = $('#pinForm');
+      if (form) form.hidden = false;
+      showToast('اكتب اسم الموقع واحفظ');
+    });
+    setTimeout(() => gtaMapInstance.invalidateSize(), 80);
+  } catch {
+    el.innerHTML = '<p class="hint-line">تعذر تحميل خريطة GTA. تحقق من الاتصال.</p>';
+  }
 }
 function renderApp(id) {
   const root = $('#appContent');
@@ -506,7 +781,7 @@ function renderApp(id) {
       html = musicScreen(id === 'spotify' ? 'Spotify' : 'Music');
       break;
     case 'safari':
-      html = `${appHead('Safari', 'فتح رابط ويب عام')}<form id="browserForm"><label class="tiktok-url-field">رابط يبدأ بـ HTTPS<input id="browserUrl" type="url" inputmode="url" placeholder="https://example.com" required /></label><button class="app-action" type="submit">فتح الرابط</button></form><p class="store-disclaimer">سيُفتح الموقع الخارجي في تبويب جديد. لا يجمع Safari هنا بيانات التصفح.</p>`;
+      html = `${appHead('Safari', 'بحث Google وتصفح الويب')}<form class="browser-search-form" id="browserSearchForm"><label class="tiktok-url-field">ابحث في Google<input id="browserSearchQuery" type="search" maxlength="180" placeholder="اكتب سؤالك أو كلمات البحث" required /></label><button class="app-action" type="submit">بحث في Google</button></form><form id="browserForm"><label class="tiktok-url-field">أو افتح رابط HTTPS<input id="browserUrl" type="url" inputmode="url" placeholder="https://example.com" required /></label><button class="app-action" type="submit">فتح الموقع</button></form><p class="store-disclaimer">البحث والمواقع تفتح في تبويب المتصفح؛ الصفحات الخارجية لا تُعرض داخل إطار الموقع.</p>`;
       break;
     case 'maps':
       html = mapsScreen();
@@ -539,10 +814,10 @@ function renderApp(id) {
       html = missionsScreen();
       break;
     case 'chatgpt':
-      html = aiChatScreen('chatgpt');
-      break;
+    case 'gemini':
+    case 'manus':
     case 'grok':
-      html = aiChatScreen('grok');
+      html = aiServiceScreen(id);
       break;
     case 'settings':
       html = settingsScreen();
@@ -554,7 +829,6 @@ function renderApp(id) {
   bindAppActions(root);
   if (id === 'appstore') bindStore();
   if (id === 'maps') initGtaMap();
-  if (id === 'chatgpt' || id === 'grok') scrollAiChat();
 }
 function bindAppActions(root) {
   root.querySelectorAll('[data-demo-action]').forEach(button => button.addEventListener('click', () => handleAction(button.dataset.demoAction)));
@@ -579,6 +853,12 @@ function bindAppActions(root) {
     showToast('رجعت للخلفية الافتراضية');
   });
 
+  $('#browserSearchForm', root)?.addEventListener('submit', event => {
+    event.preventDefault();
+    const query = ($('#browserSearchQuery', root)?.value || '').trim();
+    if (!query) return;
+    window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank', 'noopener,noreferrer');
+  });
   $('#browserForm', root)?.addEventListener('submit', event => {
     event.preventDefault();
     try {
@@ -689,16 +969,19 @@ function bindAppActions(root) {
     bindAppActions($('#appContent'));
   });
 
-  // WhatsApp — independent RP chat interface (device-local until server messaging is enabled)
+  // WhatsApp — separate device-local RP chats.
   $('#newWhatsappChatForm', root)?.addEventListener('submit', event => {
     event.preventDefault();
     const name = ($('#waContactName', root)?.value || '').trim();
     const phone = ($('#waContactPhone', root)?.value || '').trim();
-    if (!name || !/^05\d{8}$/.test(phone)) { showToast('اكتب رقم شريحة صحيحًا يبدأ بـ05 ويتكوّن من 10 أرقام'); return; }
-    if (!state.whatsappChats) state.whatsappChats = [];
-    const existing = state.whatsappChats.findIndex(chat => chat.phone === phone);
-    if (existing >= 0) { $('#appContent').innerHTML = whatsappThreadScreen(existing); bindAppActions($('#appContent')); return; }
-    state.whatsappChats = [{ name, phone, messages: [], at: Date.now() }, ...state.whatsappChats].slice(0, 30);
+    if (!name || !/^05\d{8}$/.test(phone)) { showToast('أدخل رقم شريحة صحيحًا يبدأ بـ05 ويتكون من 10 أرقام'); return; }
+    const existing = (state.whatsappChats || []).findIndex(chat => chat.phone === phone);
+    if (existing >= 0) {
+      $('#appContent').innerHTML = whatsappThreadScreen(existing);
+      bindAppActions($('#appContent'));
+      return;
+    }
+    state.whatsappChats = [{ name, phone, messages: [], at: Date.now() }, ...(state.whatsappChats || [])].slice(0, 30);
     saveState();
     renderApp('whatsapp');
     showToast('أُضيفت محادثة RP على هذا الجهاز');
@@ -730,17 +1013,6 @@ function bindAppActions(root) {
     bindAppActions($('#appContent'));
     const thread = $('#waThread');
     if (thread) thread.scrollTop = thread.scrollHeight;
-  });
-
-  // Phone — actual calling is intentionally deferred; keep an honest local request log
-  $('#callForm', root)?.addEventListener('submit', event => {
-    event.preventDefault();
-    const name = ($('#callNameInput', root)?.value || '').trim();
-    if (!name) return;
-    state.callLog = [{ name, type: 'out', at: Date.now() }, ...(state.callLog || [])].slice(0, 30);
-    saveState();
-    renderApp('phone');
-    showToast('سُجل طلب الاتصال محليًا؛ المكالمات الفعلية مؤجلة.');
   });
 
   // Market
@@ -828,12 +1100,28 @@ function bindAppActions(root) {
     renderApp('mail');
   }));
 
-  // Music
+  // Music: validate external links and support local audio upload.
+  $('#musicUploadInput', root)?.addEventListener('change', event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('audio/')) { showToast('اختر ملف صوت'); return; }
+    if (file.size > 3 * 1024 * 1024) { showToast('الحد الأقصى للصوت 3 ميجا'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.musicTracks = [{ title: file.name.replace(/\.[^.]+$/, ''), dataUrl: reader.result, at: Date.now() }, ...(state.musicTracks || [])].slice(0, 30);
+      try { saveState(); renderApp(currentApp); showToast('أُضيف الملف الصوتي'); }
+      catch { state.musicTracks.shift(); showToast('مساحة التخزين ممتلئة؛ جرّب ملفًا أصغر'); }
+    };
+    reader.onerror = () => showToast('تعذر قراءة الملف الصوتي');
+    reader.readAsDataURL(file);
+  });
   $('#musicForm', root)?.addEventListener('submit', event => {
     event.preventDefault();
     const title = ($('#trackTitle', root)?.value || '').trim();
-    const url = ($('#trackUrl', root)?.value || '').trim();
+    const rawUrl = ($('#trackUrl', root)?.value || '').trim();
+    const url = rawUrl ? safeHttpsUrl(rawUrl) : '';
     if (!title) return;
+    if (rawUrl && !url) { showToast('استخدم رابط HTTPS صالحًا'); return; }
     state.musicTracks = [{ title, url, at: Date.now() }, ...(state.musicTracks || [])].slice(0, 30);
     saveState();
     renderApp(currentApp);
@@ -868,30 +1156,6 @@ function bindAppActions(root) {
     state.missionsList = (state.missionsList || []).filter((_, i) => i !== index);
     saveState();
     renderApp('missions');
-  }));
-
-  // AI chats — ChatGPT & Grok
-  $('#aiChatForm', root)?.addEventListener('submit', event => {
-    event.preventDefault();
-    const bot = event.currentTarget.dataset.bot;
-    const input = $('#aiInput', root);
-    const text = (input?.value || '').trim();
-    if (!text || !bot) return;
-    if (!state.aiChats) state.aiChats = { chatgpt: [], grok: [] };
-    if (!state.aiChats[bot]) state.aiChats[bot] = [];
-    state.aiChats[bot].push({ text, mine: true, at: Date.now() });
-    state.aiChats[bot].push({ text: aiLocalReply(bot, text), mine: false, at: Date.now() + 1 });
-    state.aiChats[bot] = state.aiChats[bot].slice(-80);
-    saveState();
-    renderApp(bot);
-  });
-  root.querySelectorAll('[data-clear-ai]').forEach(button => button.addEventListener('click', () => {
-    const bot = button.dataset.clearAi;
-    if (!state.aiChats) state.aiChats = { chatgpt: [], grok: [] };
-    state.aiChats[bot] = [];
-    saveState();
-    renderApp(bot);
-    showToast('تم مسح المحادثة');
   }));
 
   // GTA Map controls
@@ -945,20 +1209,6 @@ function setWallpaper(id) {
   applyWallpaper();
   renderApp('settings');
   showToast('تم حفظ الخلفية على هذا المتصفح');
-}
-function setCustomWallpaper(dataUrl) {
-  state.customWallpaper = dataUrl;
-  state.wallpaper = 'custom';
-  try {
-    saveState();
-    applyWallpaper();
-    renderApp('settings');
-    showToast('تم تعيين خلفيتك');
-  } catch {
-    state.customWallpaper = null;
-    state.wallpaper = defaultState.wallpaper;
-    showToast('الصورة كبيرة على مساحة المتصفح — جرّب صورة أصغر');
-  }
 }
 function bindStore() {
   const input = $('#appStoreSearch');
@@ -1014,222 +1264,26 @@ function marketScreen(dark) {
     : empty('ما فيه عروض', 'أضف عرض RP محلي من النموذج تحت.', dark ? 'darkweb' : 'citymarket');
   return `${appHead(title, 'سوق RP محلي')}<form class="compose-form" id="marketForm" data-dark="${dark ? '1' : '0'}"><input name="name" type="text" maxlength="60" placeholder="اسم الغرض" required /><input name="price" type="text" maxlength="20" placeholder="السعر (اختياري)" /><button class="app-action" type="submit">＋ إضافة عرض</button></form><div class="market-list">${list}</div><p class="store-disclaimer">عروض محلية للـ RP فقط؛ لا تنقل أغراض أو فلوس حقيقية.</p>`;
 }
-function walletScreen() {
-  if (rpData) {
-    return `${appHead('Wallet', 'رصيد الشخصية من البوت')}<div class="wallet-balance"><small>النقد</small><strong>${toArabicNumber(rpData.balance.cash)} <small>ر.م</small></strong><span>الرصيد البنكي: ${toArabicNumber(rpData.balance.bank)} ر.م</span></div><p class="store-disclaimer">عرض رصيد RP للقراءة فقط.</p>`;
-  }
-  return `${appHead('Wallet', 'المحفظة')}<div class="wallet-balance"><small>النقد</small><strong>— <small>ر.م</small></strong><span>الرصيد البنكي: —</span></div><p class="store-disclaimer">اربط الشخصية من البوت لعرض الرصيد الحقيقي.</p>`;
-}
-function cameraScreen() {
-  return `${appHead('Camera', 'التقاط صورة')}<div class="camera-box"><video id="cameraPreview" autoplay playsinline muted></video><canvas id="cameraCanvas" hidden></canvas></div><div class="compose-bar"><button class="app-action" type="button" id="startCameraBtn">تشغيل الكاميرا</button><button class="app-action" type="button" id="snapPhotoBtn">التقاط</button></div><p class="store-disclaimer">الصور تُحفظ محلياً في تطبيق Photos على هذا المتصفح.</p>`;
-}
-function photosScreen() {
-  const photos = state.photos || [];
-  const grid = photos.length
-    ? `<div class="photo-grid">${photos.map((p, i) => `<figure class="photo-item"><img src="${p.dataUrl}" alt="صورة" /><button type="button" data-remove-photo="${i}">حذف</button></figure>`).join('')}</div>`
-    : empty('ما فيه صور', 'التقط من Camera أو ارفع صورة.', 'photos');
-  return `${appHead('Photos', 'معرض الصور')}<label class="file-upload-btn"><input id="photoUploadInput" type="file" accept="image/*" hidden /><span>⬆ رفع صورة</span></label><div style="margin-top:12px">${grid}</div>`;
-}
-function mapsScreen() {
-  const pins = state.mapPins || [];
-  const list = pins.length
-    ? pins.map((p, i) => `<button type="button" class="chat-row" data-focus-pin="${i}"><span class="chat-avatar">${escapeHTML((p.category || '📍').charAt(0))}</span><span class="chat-meta"><b>${escapeHTML(p.name)}</b><small>${escapeHTML(p.category || 'موقع')} · ${p.lat.toFixed(0)}, ${p.lng.toFixed(0)}</small></span><span class="pin-del" data-remove-pin="${i}">حذف</span></button>`).join('')
-    : '<p class="hint-line">اضغط على الخريطة لإضافة محل أو موقع.</p>';
-  return `${appHead('Maps', 'خريطة لوس سانتوس')}<div class="map-toolbar"><select id="mapStyleSelect"><option value="atlas">Atlas</option><option value="sat">Satellite</option><option value="grid">Grid</option></select><button type="button" class="app-action" id="mapAddModeBtn">＋ وضع التحديد</button></div><div id="gtaMap" class="gta-map"></div><form class="compose-form" id="pinForm" hidden><input id="pinName" type="text" maxlength="50" placeholder="اسم الموقع / المحل" required /><select id="pinCategory"><option>محل</option><option>مقهى</option><option>مطعم</option><option>كراج</option><option>مستشفى</option><option>شرطة</option><option>بنك</option><option>منزل</option><option>مهمة</option><option>أخرى</option></select><button class="app-action" type="submit">حفظ الموقع</button><button type="button" class="subtle-button" id="cancelPinBtn">إلغاء</button></form><div class="pin-list">${list}</div><p class="store-disclaimer">خريطة GTA V · اضغط على الخريطة لتحديد موقع. المواقع تُحفظ على هذا المتصفح.</p>`;
-}
-let gtaMapInstance = null;
-let gtaMapLayer = null;
-let pendingPinLatLng = null;
-let mapAddMode = false;
-const GTA_TILES = {
-  atlas: 'https://cdn.jsdelivr.net/gh/Trusted-Studios/mapStyles@main/styleAtlas/{z}/{x}/{y}.jpg',
-  sat: 'https://cdn.jsdelivr.net/gh/Trusted-Studios/mapStyles@main/styleSatelite/{z}/{x}/{y}.jpg',
-  grid: 'https://cdn.jsdelivr.net/gh/Trusted-Studios/mapStyles@main/styleGrid/{z}/{x}/{y}.jpg'
-};
-function ensureLeaflet() {
-  return new Promise((resolve, reject) => {
-    if (window.L) return resolve(window.L);
-    if (!document.getElementById('leafletCss')) {
-      const link = document.createElement('link');
-      link.id = 'leafletCss';
-      link.rel = 'stylesheet';
-      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-      document.head.appendChild(link);
-    }
-    const script = document.createElement('script');
-    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    script.onload = () => resolve(window.L);
-    script.onerror = () => reject(new Error('leaflet_load_failed'));
-    document.head.appendChild(script);
-  });
-}
-function gtaCRS(L) {
-  const center_x = 117.3;
-  const center_y = 172.8;
-  const scale_x = 0.02072;
-  const scale_y = 0.0205;
-  return L.extend({}, L.CRS.Simple, {
-    projection: L.Projection.LonLat,
-    scale: zoom => Math.pow(2, zoom),
-    zoom: sc => Math.log(sc) / Math.LN2,
-    distance(a, b) {
-      const dx = b.lng - a.lng;
-      const dy = b.lat - a.lat;
-      return Math.sqrt(dx * dx + dy * dy);
-    },
-    transformation: new L.Transformation(scale_x, center_x, -scale_y, center_y),
-    infinite: true
-  });
-}
-function renderMapPins(L, map) {
-  if (!map._pinLayer) map._pinLayer = L.layerGroup().addTo(map);
-  map._pinLayer.clearLayers();
-  (state.mapPins || []).forEach((pin, index) => {
-    const marker = L.circleMarker([pin.lat, pin.lng], {
-      radius: 7,
-      color: '#fff',
-      weight: 2,
-      fillColor: '#4f6dff',
-      fillOpacity: 0.95
-    }).bindPopup(`<b>${escapeHTML(pin.name)}</b><br/>${escapeHTML(pin.category || '')}`);
-    marker.on('click', () => {
-      if (mapAddMode) return;
-    });
-    map._pinLayer.addLayer(marker);
-  });
-}
-async function initGtaMap() {
-  const el = document.getElementById('gtaMap');
-  if (!el) return;
-  try {
-    const L = await ensureLeaflet();
-    if (gtaMapInstance) {
-      gtaMapInstance.remove();
-      gtaMapInstance = null;
-    }
-    const crs = gtaCRS(L);
-    gtaMapInstance = L.map(el, {
-      crs,
-      minZoom: 1,
-      maxZoom: 5,
-      zoom: 2,
-      preference: 'center',
-      attributionControl: false
-    });
-    const style = $('#mapStyleSelect')?.value || 'atlas';
-    gtaMapLayer = L.tileLayer(GTA_TILES[style] || GTA_TILES.atlas, {
-      minZoom: 0,
-      maxZoom: 5,
-      noWrap: true,
-      id: 'gta-tiles'
-    }).addTo(gtaMapInstance);
-    // مركز تقريبي على المدينة
-    gtaMapInstance.setView([0, 0], 2);
-    renderMapPins(L, gtaMapInstance);
-    gtaMapInstance.on('click', e => {
-      if (!mapAddMode) return;
-      pendingPinLatLng = e.latlng;
-      const form = $('#pinForm');
-      if (form) form.hidden = false;
-      showToast('اكتب اسم الموقع واحفظ');
-    });
-    setTimeout(() => gtaMapInstance.invalidateSize(), 80);
-  } catch {
-    el.innerHTML = '<p class="hint-line">تعذر تحميل خريطة GTA. تحقق من الاتصال.</p>';
-  }
-}
-function mailScreen() {
-  const mails = state.mails || [];
-  const list = mails.length
-    ? mails.map((m, i) => `<article class="tweet-card"><header><b>${escapeHTML(m.subject)}</b><small>${formatTime(m.at)}</small></header><p>${escapeHTML(m.body)}</p><button type="button" class="tweet-delete" data-remove-mail="${i}">حذف</button></article>`).join('')
-    : empty('صندوق الوارد فاضي', 'اكتب رسالة RP جديدة.', 'mail');
-  return `${appHead('Mail', 'البريد')}<form class="compose-form" id="mailForm"><input id="mailSubject" type="text" maxlength="80" placeholder="الموضوع" required /><textarea id="mailBody" rows="3" maxlength="500" placeholder="نص الرسالة" required></textarea><button class="app-action" type="submit">إرسال للوارد</button></form><div class="tweet-feed">${list}</div>`;
-}
-function musicScreen(title) {
-  const tracks = state.musicTracks || [];
-  const list = tracks.length
-    ? tracks.map((t, i) => `<div class="market-card"><div><b>${escapeHTML(t.title)}</b><small>${escapeHTML(t.url || 'محلي')}</small></div><div class="compose-bar">${t.url ? `<a class="app-action" href="${escapeHTML(t.url)}" target="_blank" rel="noopener">فتح</a>` : ''}<button type="button" data-remove-track="${i}">حذف</button></div></div>`).join('')
-    : empty('ما فيه مقاطع', 'أضف عنوان ورابط يوتيوب أو صوت.', title === 'Spotify' ? 'spotify' : 'music');
-  return `${appHead(title, 'مكتبة RP')}<form class="compose-form" id="musicForm"><input id="trackTitle" type="text" maxlength="80" placeholder="اسم المقطع" required /><input id="trackUrl" type="url" placeholder="رابط يوتيوب / صوت (اختياري)" /><button class="app-action" type="submit">＋ إضافة</button></form><div class="market-list">${list}</div>`;
-}
-function missionsScreen() {
-  const missions = state.missionsList || [];
-  const list = missions.length
-    ? missions.map((m, i) => `<div class="market-card"><div><b>${escapeHTML(m.title)}</b><small>${m.done ? '✓ مكتملة' : 'قيد التنفيذ'} · ${formatTime(m.at)}</small></div><div class="compose-bar"><button type="button" data-toggle-mission="${i}">${m.done ? 'إعادة فتح' : 'إكمال'}</button><button type="button" data-remove-mission="${i}">حذف</button></div></div>`).join('')
-    : empty('ما فيه مهام', 'أضف مهمة RP جديدة.', 'missions');
-  return `${appHead('Missions', 'مهام المدينة')}<form class="compose-form" id="missionForm"><input id="missionTitle" type="text" maxlength="100" placeholder="عنوان المهمة" required /><button class="app-action" type="submit">＋ إضافة مهمة</button></form><div class="market-list">${list}</div>`;
-}
-function aiChatScreen(bot) {
-  const title = bot === 'grok' ? 'Grok' : 'ChatGPT';
-  const sub = bot === 'grok' ? 'xAI · محادثة داخل الجوال' : 'OpenAI · محادثة داخل الجوال';
-  const external = bot === 'grok' ? 'https://grok.com' : 'https://chatgpt.com';
-  const msgs = state.aiChats?.[bot] || [];
-  const thread = msgs.length
-    ? msgs.map(m => `<div class="bubble ${m.mine ? 'mine' : 'theirs'}"><p>${escapeHTML(m.text)}</p><small>${formatTime(m.at)}</small></div>`).join('')
-    : `<div class="bubble theirs"><p>هلا! أنا ${title}. اكتب أي شيء تبيه — أسئلة، أفكار، أو مساعدة في الـ RP.</p><small>الآن</small></div>`;
-  return `${appHead(title, sub)}<div class="ai-actions"><a class="app-action" href="${external}" target="_blank" rel="noopener noreferrer">فتح ${title} الحقيقي</a><button type="button" class="subtle-button" data-clear-ai="${bot}">مسح المحادثة</button></div><div class="chat-thread ai-thread" id="aiThread">${thread}</div><form class="compose-form row-form" id="aiChatForm" data-bot="${bot}"><input id="aiInput" type="text" maxlength="500" placeholder="اكتب رسالتك..." required autocomplete="off" /><button class="app-action" type="submit">إرسال</button></form><p class="store-disclaimer">المحادثة هنا محلية على الجهاز. للردود الرسمية استخدم الزر أعلاه.</p>`;
-}
-function scrollAiChat() {
-  const thread = document.getElementById('aiThread');
-  if (thread) thread.scrollTop = thread.scrollHeight;
-}
-function aiLocalReply(bot, text) {
-  const q = text.toLowerCase();
-  if (/هلا|مرحبا|السلام|hi|hello/.test(q)) return bot === 'grok' ? 'هلا والله! وش تبي نشتغل عليه؟' : 'مرحباً! كيف أقدر أساعدك اليوم؟';
-  if (/جنوب|ساوث|كينق|south|rp|فايف|fivem/.test(q)) return 'يبدو إنك تتكلم عن سيرفر ساوث كينق. تقدر تستخدم الخريطة، المهام، والحقيبة من الشاشة الرئيسية.';
-  if (/خريط|map|موقع|محل/.test(q)) return 'افتح تطبيق Maps، فعّل «وضع التحديد»، واضغط على الخريطة لحفظ أي محل أو موقع.';
-  if (/شكرا|ثنكس|thanks/.test(q)) return 'العفو! إذا احتجت شيء ثاني أنا موجود.';
-  if (bot === 'grok') return `فهمت: «${text.slice(0, 120)}». خلّنا نفصلها — وش هدفك بالضبط من هالشي؟`;
-  return `وصلتني رسالتك. أقدر أساعدك في تلخيصها، أفكار RP، أو خطوات عملية. وضّح لي المطلوب أكثر.`;
-}
-function buyItem(id) {
-  void id;
-  showToast('التداول غير متاح قبل ربط معاملة خادمية آمنة بالبوت.');
-}
-function listItem() {
-  showToast('لن نعرض أو ننقل عناصر اللعبة قبل تنفيذ ربط آمن بالبوت.');
-}
-function handleAction(action) {
-  if (action === 'sell') { listItem(); return; }
-  if (action === 'reset') {
-    state = clone(defaultState);
-    saveState();
-    applyWallpaper();
-    currentHomePage = 0;
-    renderHomeApps();
-    renderApp('settings');
-    showToast('أُعيدت تفضيلات واجهة الموقع فقط');
-    return;
-  }
-  if (action === 'switch') { showScreen('characterScreen'); return; }
-  if (action === 'logout') {
-    fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' }).finally(() => {
-      accountData = null;
-      selectedCharacter = null;
-      rpData = null;
-      showScreen('characterScreen');
-      loadAccount();
-    });
-  }
-}
 
 $('#skipLoading').addEventListener('click', finishLoading);
 $('#continueCharacter').addEventListener('click', chooseCharacter);
-$('#buySim').addEventListener('click', purchaseSim);
+$('#buySim')?.addEventListener('click', purchaseSim);
 $('#backToCharacters').addEventListener('click', () => showScreen('characterScreen'));
 $('#enterPhone').addEventListener('click', async () => {
   if (!selectedCharacter) return;
   $('#enterPhone').disabled = true;
   try {
-    await apiRequest('/api/phone/access');
+    const access = await apiRequest('/api/phone/access');
+    if (!access.canOpen) throw new Error(access.reason || 'phone_not_owned');
+    setSimUi(true, access.phoneNumber || '');
     rpData = await apiRequest('/api/rp-data');
-    $('#homeName').textContent = selectedCharacter.first;
+    $('#homeName').textContent = selectedCharacter.first || selectedCharacter.fullName || 'شخصيتك';
     $('#homeAvatar').textContent = (selectedCharacter.first || 'ش').charAt(0);
     renderHomeApps();
     showScreen('homeScreen');
   } catch (error) {
     showToast(apiMessage(error.message));
-    $('#enterPhone').disabled = error.message !== 'phone_not_owned';
+    setSimUi(error.message !== 'phone_not_owned' && error.message !== 'sim_not_owned');
   }
 });
 $('#resetDemo').addEventListener('click', resetDemo);
