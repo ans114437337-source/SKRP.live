@@ -192,8 +192,12 @@ router.post('/api/sim/purchase', async (req, res) => {
       return safeError(res, statuses[result.error] || 503, result.error);
     }
     return res.json({ ok: true, price: SIM_PRICE, alreadyOwned: result.alreadyOwned, phoneNumber: result.phoneNumber, cash: result.cash });
-  } catch {
-    return safeError(res, 503, 'game_data_unavailable');
+  } catch (error) {
+    console.error('[SIM] database operation failed', {
+      name: typeof error?.name === 'string' ? error.name : 'UnknownError',
+      code: typeof error?.code === 'string' || typeof error?.code === 'number' ? error.code : null
+    });
+    return safeError(res, 503, 'sim_database_unavailable');
   }
 });
 
