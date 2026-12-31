@@ -573,3 +573,5 @@ loadingTimer = setTimeout(finishLoading, 2000);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('service-worker.js').catch(() => {});
 }
+
+document.getElementById('discordLogin').addEventListener('click', startDiscordLogin);
