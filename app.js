@@ -1386,7 +1386,7 @@ function marketScreen(dark) {
 
 $('#skipLoading').addEventListener('click', finishLoading);
 $('#continueCharacter').addEventListener('click', chooseCharacter);
-$('#buySim')?.addEventListener('click', purchaseSim);
+$('#buySim')?.addEventListener('click', () => purchaseSim('buySim'));
 $('#backToCharacters').addEventListener('click', () => showScreen('characterScreen'));
 $('#enterPhone').addEventListener('click', async () => {
   if (!selectedCharacter) return;
