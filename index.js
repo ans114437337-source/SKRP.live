@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { router } from './auth-routes.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
@@ -31,13 +31,13 @@ app.get('/service-worker.js', (_req, res) => {
 });
 app.get('/manus-routes.json', (_req, res) => res.sendFile(path.join(root, 'manus-routes.json')));
 app.get('/south-king-banner.mp4', (_req, res) => res.sendFile(path.join(root, 'south-king-banner.mp4')));
-// الصور بجانب بقية الملفات، فنسمح بالصور فقط حتى لا يُعرض أي ملف آخر.
-app.use('/assets', (req, res) => {
-  const name = path.basename(req.path);
-  if (!/^[\w.-]+\.(png|jpe?g|svg|webp|ico)$/i.test(name)) return res.status(404).end();
-  res.sendFile(name, { root, maxAge: '7d' }, error => { if (error && !res.headersSent) res.status(404).end(); });
-});
-app.get(/^\/[\w.-]+\.(png|jpe?g|svg)$/i, (req, res) => res.sendFile(path.basename(req.path), { root }, error => { if (error && !res.headersSent) res.status(404).end(); }));
+app.use('/assets', express.static(path.join(root, 'assets'), {
+  dotfiles: 'deny',
+  index: false,
+  fallthrough: false,
+  immutable: true,
+  maxAge: '7d'
+}));
 app.use('/api', (_req, res) => res.status(404).set('Cache-Control', 'no-store').json({ error: 'not_found' }));
 app.use('/auth', (_req, res) => res.status(404).set('Cache-Control', 'no-store').json({ error: 'not_found' }));
 app.use((_req, res) => res.status(404).type('text').send('Not found'));
