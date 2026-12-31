@@ -18,7 +18,7 @@ const apps = [
   { id: 'camera', name: 'Camera', sub: 'الكاميرا', icon: 'camera', system: true },
   { id: 'photos', name: 'Photos', sub: 'الصور', icon: 'photos', system: true },
   { id: 'maps', name: 'Maps', sub: 'الخرائط', icon: 'maps', system: true },
-  { id: 'wallet', name: 'Wallet', sub: 'رصيد الشخصية · لا مدفوعات', icon: 'applepay', system: true },
+  { id: 'wallet', name: 'South Bank', sub: 'كاش · إيداع · تحويل', icon: 'applepay', system: true },
   { id: 'clock', name: 'Clock', sub: 'الساعة', icon: 'clock', system: true },
   { id: 'mail', name: 'Mail', sub: 'البريد', icon: 'mail', system: true },
   { id: 'music', name: 'Music', sub: 'الموسيقى', icon: 'music', system: true },
@@ -78,6 +78,8 @@ const defaultState = {
   callLog: [], photos: [], musicTracks: [], marketItems: [], missionsList: [], mails: [], mapPins: []
 };
 let state = loadState();
+const socialFeeds = { tiktok: null, x: null };
+let bankData = null;
 let selectedCharacter = null;
 let accountData = null;
 let rpData = null;
@@ -211,7 +213,18 @@ function apiMessage(code) {
     insufficient_cash: 'الكاش غير كافٍ لشراء الشريحة (500).', sim_purchase_not_configured: 'شراء الشريحة يحتاج إعداد صلاحية الكتابة الآمنة لقاعدة البوت.',
     same_origin_required: 'أعد تحميل الموقع ثم حاول شراء الشريحة من الصفحة نفسها.', sim_record_invalid: 'سجل الشريحة لهذه الشخصية يحتاج مراجعة إدارة السيرفر.',
     purchase_conflict: 'تغير الرصيد أو حالة الشريحة أثناء الطلب. حدّث الصفحة وتحقق من البوت.', invalid_sim_response: 'لم يصل رقم شريحة صالح من الخادم.',
-    character_not_selected: 'اختر شخصية مقبولة أولًا.', invalid_character: 'اختيار الشخصية غير صالح.'
+    character_not_selected: 'اختر شخصية مقبولة أولًا.', invalid_character: 'اختيار الشخصية غير صالح.',
+    invalid_bank_operation: 'عملية البنك غير معروفة.', invalid_amount: 'أدخل مبلغًا صحيحًا أكبر من صفر.', invalid_recipient: 'أدخل رقم هوية صحيحًا.',
+    insufficient_bank_balance: 'الرصيد البنكي لا يكفي لهذه العملية.', recipient_not_found: 'لم نعثر على شخصية مقبولة بهذا الرقم.',
+    cannot_transfer_to_self: 'لا يمكن التحويل إلى شخصيتك نفسها.', bank_unavailable_in_prison: 'خدمات البنك غير متاحة أثناء السجن.',
+    bank_unavailable_while_clamped: 'خدمات البنك متوقفة لهذه الشخصية.', bank_service_blocked: 'خدمات البنك موقوفة من سجل البوت.',
+    bank_write_not_configured: 'كتابة البنك الآمنة غير مهيأة.', bank_operation_failed: 'تعذر إتمام معاملة البنك؛ تحقق من الرصيد ثم أعد المحاولة.',
+    social_feed_unavailable: 'تعذر تحميل الموجز المشترك.', social_post_unavailable: 'تعذر نشر المحتوى على الخادم.',
+    social_like_unavailable: 'تعذر تحديث الإعجاب.', social_comment_unavailable: 'تعذر إرسال التعليق.',
+    social_delete_unavailable: 'تعذر حذف المنشور.', storage_not_configured: 'تخزين الفيديو غير مهيأ.',
+    storage_upload_unavailable: 'تعذر إصدار رابط رفع الفيديو.', unsupported_video: 'اختر MP4 أو MOV أو WebM حتى 200 ميجابايت.',
+    video_upload_required: 'يجب رفع الفيديو إلى التخزين قبل نشره.', empty_post: 'اكتب نص المنشور أولًا.', empty_comment: 'اكتب تعليقًا قبل الإرسال.',
+    post_not_found: 'المنشور غير موجود.', post_not_found_or_not_owner: 'لا يمكن حذف هذا المنشور.', invalid_post: 'معرّف المنشور غير صالح.'
   })[code] || 'تعذر إكمال الطلب. حاول لاحقًا.';
 }
 async function apiRequest(path, options = {}) {
@@ -225,6 +238,72 @@ async function apiRequest(path, options = {}) {
   if (!response.ok) throw new Error(data.error || 'request_failed');
   return data;
 }
+
+async function refreshSocialFeed(kind) {
+  try {
+    const result = await apiRequest(`/api/social/${kind}`);
+    socialFeeds[kind] = Array.isArray(result.posts) ? result.posts : [];
+    if (currentApp === kind) renderApp(kind);
+  } catch (error) {
+    socialFeeds[kind] = [];
+    if (currentApp === kind) {
+      renderApp(kind);
+      showToast(apiMessage(error.message));
+    }
+  }
+}
+
+async function refreshBankData() {
+  try {
+    bankData = await apiRequest('/api/bank');
+    if (currentApp === 'wallet') renderApp('wallet');
+  } catch (error) {
+    bankData = null;
+    if (currentApp === 'wallet') {
+      renderApp('wallet');
+      showToast(apiMessage(error.message));
+    }
+  }
+}
+
+async function uploadTiktokVideo(file, caption) {
+  const supported = ['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type);
+  if (!supported || !Number.isSafeInteger(file.size) || file.size <= 0 || file.size > 200 * 1024 * 1024) throw new Error('unsupported_video');
+  const uploadInfo = await apiRequest('/api/social/tiktok/upload', {
+    method: 'POST',
+    body: JSON.stringify({ mimeType: file.type, size: file.size })
+  });
+  const uploadResponse = await fetch(uploadInfo.uploadUrl, {
+    method: 'PUT',
+    headers: { 'Content-Type': file.type },
+    body: file
+  });
+  if (!uploadResponse.ok) throw new Error('storage_upload_unavailable');
+  const result = await apiRequest('/api/social/tiktok', {
+    method: 'POST',
+    body: JSON.stringify({ mediaKey: uploadInfo.mediaKey, text: caption })
+  });
+  socialFeeds.tiktok = [result.post, ...(socialFeeds.tiktok || [])].slice(0, 40);
+  return result.post;
+}
+
+async function executeBankOperation(form, operation) {
+  const values = Object.fromEntries(new FormData(form).entries());
+  const body = { amount: Number(values.amount) };
+  if (operation === 'transfer') body.recipientIdentity = Number(values.recipientIdentity);
+  const button = form.querySelector('button[type="submit"]');
+  if (button) button.disabled = true;
+  try {
+    bankData = await apiRequest(`/api/bank/${operation}`, { method: 'POST', body: JSON.stringify(body) });
+    renderApp('wallet');
+    showToast(({ deposit: 'تم الإيداع في بنك ساوث كينق', withdraw: 'تم سحب المبلغ إلى الكاش', transfer: 'تم التحويل إلى الشخصية' })[operation]);
+  } catch (error) {
+    showToast(apiMessage(error.message));
+  } finally {
+    if (button?.isConnected) button.disabled = false;
+  }
+}
+
 function setConnectionStatus(label, connected = false) {
   const status = $('#connectionStatus');
   if (status) {
@@ -304,6 +383,9 @@ async function chooseCharacter() {
     });
     selectedCharacter = result.character;
     rpData = null;
+    bankData = null;
+    socialFeeds.tiktok = null;
+    socialFeeds.x = null;
     $('#selectedName').textContent = selectedCharacter.first || selectedCharacter.fullName || 'شخصيتك';
     setSimUi(Boolean(result.phoneAccess), selectedCharacter.phoneNumber || '');
     if (result.phoneAccess && !selectedCharacter.phoneNumber) void loadOwnedSimNumber();
@@ -322,7 +404,7 @@ function setSimUi(owned, phoneNumber = '') {
   if (enterButton) enterButton.disabled = !owned;
   if (buyButton) {
     buyButton.disabled = Boolean(owned);
-    buyButton.textContent = owned ? 'تم شراء الشريحة' : 'شراء الشريحة بـ500';
+    buyButton.textContent = owned ? 'تم شراء الشريحة' : 'شراء الشريحة من Settings · 500';
   }
   if (numberWrap) numberWrap.hidden = !owned || !validNumber;
   if (number && validNumber) number.textContent = phoneNumber;
@@ -339,21 +421,24 @@ async function loadOwnedSimNumber() {
     if (status) status.textContent = 'تحققت ملكية الشريحة، لكن تعذر تحميل رقمها الآن.';
   }
 }
-async function purchaseSim() {
+async function purchaseSim(buttonId = 'buySim') {
   if (!selectedCharacter) { showToast('اختر شخصية مقبولة أولًا'); return; }
-  const button = $('#buySim');
+  const button = $('#' + buttonId);
   const status = $('#simStatus');
   if (button) { button.disabled = true; button.textContent = 'جارٍ الشراء…'; }
   if (status) status.textContent = 'نتحقق من الشخصية والرصيد لدى خادم البوت…';
   try {
     const result = await apiRequest('/api/sim/purchase', { method: 'POST', body: JSON.stringify({}) });
     if (typeof result.phoneNumber !== 'string' || !/^05\d{8}$/.test(result.phoneNumber)) throw new Error('invalid_sim_response');
+    selectedCharacter.phoneNumber = result.phoneNumber;
+    if (Number.isFinite(Number(result.cash))) selectedCharacter.cash = Number(result.cash);
     setSimUi(true, result.phoneNumber);
+    if (currentApp === 'settings') renderApp('settings');
     showToast(result.alreadyOwned ? 'الشريحة موجودة مسبقًا' : `تم شراء الشريحة · ${result.phoneNumber}`);
   } catch (error) {
     const message = apiMessage(error.message);
     if (status) status.textContent = message;
-    if (button) { button.disabled = false; button.textContent = 'شراء الشريحة بـ500'; }
+    if (button) { button.disabled = false; button.textContent = 'شراء الشريحة من Settings · 500'; }
     showToast(message);
   }
 }
@@ -392,6 +477,8 @@ function openApp(id) {
   currentApp = id;
   renderApp(id);
   showScreen('appScreen');
+  if (id === 'tiktok' || id === 'x') void refreshSocialFeed(id);
+  if (id === 'wallet') void refreshBankData();
 }
 function row(iconId, title, detail, action = '') {
   return `<div class="demo-row">${appIcon(iconId, 'row-art')}<span class="demo-row-copy"><b>${escapeHTML(title)}</b><small>${escapeHTML(detail)}</small></span>${action}</div>`;
@@ -435,13 +522,14 @@ function settingsScreen() {
   const name = selectedCharacter?.fullName || [selectedCharacter?.first, selectedCharacter?.last].filter(Boolean).join(' ') || 'لا توجد شخصية محددة';
   const connected = Boolean(accountData?.authenticated);
   const customActive = state.wallpaper === 'custom' && state.customWallpaper;
-  return `${appHead('Settings', 'إعدادات iPhone في ساوث كينق')}<div class="profile-strip"><span class="profile-avatar">${escapeHTML(name.charAt(0) || 'ش')}</span><span><b>${escapeHTML(name)}</b><small>${escapeHTML(selectedCharacter?.job || 'شخصية مقبولة من البوت')}</small></span></div><section class="wallpaper-section" aria-label="اختيار خلفية الشاشة"><div class="wallpaper-heading"><b>خلفية الشاشة</b><small>اختر جاهزة أو ارفع صورتك</small></div><div class="wallpaper-preview" style="background:${wallpaperPreviewStyle()}"><span>معاينة الخلفية</span></div><div class="wallpaper-grid" role="group" aria-label="الخلفيات المتاحة">${options}</div><div class="wallpaper-upload-row"><label class="file-upload-btn"><input id="wallpaperUploadInput" type="file" accept="image/*" hidden /><span>${inlineIcon('upload')}رفع خلفية من جهازك</span></label>${customActive ? '<button type="button" class="subtle-button" id="clearCustomWallpaper">إزالة صورتي</button>' : ''}</div><p class="wallpaper-storage-note">الصورة تُحفظ على هذا المتصفح فقط (حد تقريبي 2.5 ميجا). لم تُفعّل مزامنة iCloud.</p></section><div class="settings-section"><div class="setting-row"><span>تاريخ الميلاد</span><small>${escapeHTML(selectedCharacter?.birthday || '—')}</small></div><div class="setting-row"><span>حساب Discord</span><small>${connected ? escapeHTML(accountData.user?.name || 'متصل') : 'غير متصل'}</small></div><div class="setting-row"><span>مزامنة iCloud</span><small>غير مفعّلة</small></div><div class="setting-row"><span>ملكية الجهاز</span><small>بانتظار تحديد شرط البوت</small></div></div><div class="settings-help"><b>إضافة ساوث كينق إلى iPhone</b><p>من Safari اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية»، وبعدها فعّل «فتح كتطبيق ويب» واضغط «إضافة».</p></div><button class="app-action" data-demo-action="switch">تغيير الشخصية</button><button class="app-action" data-demo-action="logout">تسجيل الخروج من Discord</button><p class="store-disclaimer">تطبيقات الموقع ليست تطبيقات iOS مستقلة، وiCloud غير متصل.</p>`;
+  const sim = typeof selectedCharacter?.phoneNumber === 'string' && /^05\d{8}$/.test(selectedCharacter.phoneNumber);
+  return `${appHead('Settings', 'إعدادات iPhone في ساوث كينق')}<div class="profile-strip"><span class="profile-avatar">${escapeHTML(name.charAt(0) || 'ش')}</span><span><b>${escapeHTML(name)}</b><small>${escapeHTML(selectedCharacter?.job || 'شخصية مقبولة من البوت')}</small></span></div><section class="sim-settings-card"><div><span>الاتصال الخلوي</span><small>${sim ? 'شريحة ساوث كينق مملوكة لهذه الشخصية' : 'شريحة جديدة · 500 من الكاش'}</small><b id="settingsSimNumber" dir="ltr">${sim ? escapeHTML(selectedCharacter.phoneNumber) : '05xxxxxxxx'}</b></div><button class="sim-settings-button" id="settingsBuySim" type="button" ${sim ? 'disabled' : ''}>${sim ? 'مفعّلة' : 'شراء بـ500'}</button></section><section class="wallpaper-section" aria-label="اختيار خلفية الشاشة"><div class="wallpaper-heading"><b>خلفية الشاشة</b><small>اختر جاهزة أو ارفع صورتك</small></div><div class="wallpaper-preview" style="background:${wallpaperPreviewStyle()}"><span>معاينة الخلفية</span></div><div class="wallpaper-grid" role="group" aria-label="الخلفيات المتاحة">${options}</div><div class="wallpaper-upload-row"><label class="file-upload-btn"><input id="wallpaperUploadInput" type="file" accept="image/*" hidden /><span>${inlineIcon('upload')}رفع خلفية من جهازك</span></label>${customActive ? '<button type="button" class="subtle-button" id="clearCustomWallpaper">إزالة صورتي</button>' : ''}</div><p class="wallpaper-storage-note">الصورة تُحفظ على هذا المتصفح فقط (حد تقريبي 2.5 ميجا). لم تُفعّل مزامنة iCloud.</p></section><div class="settings-section"><div class="setting-row"><span>تاريخ الميلاد</span><small>${escapeHTML(selectedCharacter?.birthday || '—')}</small></div><div class="setting-row"><span>حساب Discord</span><small>${connected ? escapeHTML(accountData.user?.name || 'متصل') : 'غير متصل'}</small></div><div class="setting-row"><span>مزامنة iCloud</span><small>غير مفعّلة</small></div><div class="setting-row"><span>ملكية الجهاز</span><small>شخصية البوت المقبولة</small></div></div><div class="settings-help"><b>إضافة ساوث كينق إلى iPhone</b><p>من Safari اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية»، وبعدها فعّل «فتح كتطبيق ويب» واضغط «إضافة».</p></div><button class="app-action" data-demo-action="switch">تغيير الشخصية</button><button class="app-action" data-demo-action="logout">تسجيل الخروج من Discord</button><p class="store-disclaimer">تطبيقات الموقع ليست تطبيقات iOS مستقلة، وiCloud غير متصل.</p>`;
 }
 function tiktokScreen() {
-  const local = state.localVideos || [];
-  const localCards = local.map((video, index) => `<article class="tiktok-video-card"><div class="tiktok-player-frame"><video class="tiktok-player local-video" src="${video.dataUrl}" controls playsinline></video></div><div class="tiktok-video-actions"><span>${escapeHTML(video.name || 'فيديو محلي')}</span><button type="button" data-remove-local="${index}">إزالة</button></div></article>`).join('');
-  const feed = localCards || empty('ما فيه مقاطع بعد', 'أضف فيديو RP من مكتبة الصور لعرضه داخل الجوال.', 'tiktok');
-  return `${appHead('TikTok', 'مقاطع المدينة')}<div class="rp-panel"><label class="file-upload-btn"><input id="localVideoInput" type="file" accept="video/*" hidden /><span>${inlineIcon('upload')}إضافة مقطع</span></label><p class="hint-line">مقاطعك تظهر في موجز RP داخل التطبيق.</p></div><div class="tiktok-feed">${feed}</div>`;
+  const posts = socialFeeds.tiktok;
+  const cards = Array.isArray(posts) ? posts.map(post => `<article class="tiktok-video-card"><div class="tiktok-player-frame"><video class="tiktok-player" src="${escapeHTML(post.mediaUrl || '')}" controls playsinline preload="metadata"></video></div><div class="tiktok-post-content"><header><span class="social-avatar">${escapeHTML((post.author || 'م').charAt(0))}</span><b>${escapeHTML(post.author)}</b><time>${formatTime(post.createdAt)}</time></header>${post.text ? `<p>${escapeHTML(post.text)}</p>` : ''}<div class="social-actions"><button type="button" class="social-like ${post.viewerLiked ? 'is-liked' : ''}" data-social-like="tiktok" data-post-id="${escapeHTML(post.id)}" aria-pressed="${post.viewerLiked}"><span aria-hidden="true">♥</span> أعجبني <b>${toArabicNumber(post.likeCount)}</b></button>${post.isOwner ? `<button type="button" class="social-delete" data-social-delete="tiktok" data-post-id="${escapeHTML(post.id)}">حذف</button>` : ''}</div><div class="social-comments">${post.comments.map(comment => `<p><b>${escapeHTML(comment.author)}</b> ${escapeHTML(comment.text)}</p>`).join('')}</div><form class="social-comment-form" data-social-comment="tiktok" data-post-id="${escapeHTML(post.id)}"><input type="text" maxlength="500" placeholder="اكتب تعليقًا…" required /><button type="submit" aria-label="إرسال التعليق">إرسال</button></form></div></article>`).join('') : '<div class="social-loading">جار تحميل مقاطع المدينة…</div>';
+  const feed = Array.isArray(posts) ? (cards || empty('ما فيه مقاطع بعد', 'ارفع أول مقطع RP ليظهر للاعبين في الموجز.', 'tiktok')) : cards;
+  return `${appHead('TikTok', 'مقاطع RP من لاعبي المدينة')}<section class="tiktok-upload-panel"><label class="file-upload-btn"><input id="localVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime" hidden /><span>${inlineIcon('upload')}رفع فيديو من جهازك</span></label><input id="tiktokCaption" type="text" maxlength="300" placeholder="اكتب وصف المقطع (اختياري)" /><small>لا يوجد حد مدة بالدقائق؛ حد حجم الملف 200 ميجابايت. تظهر المقاطع للاعبين بعد الرفع.</small></section><div class="live-setup-note"><span class="live-dot"></span><div><b>البث المباشر</b><small>يتطلب إعداد مزود WebRTC؛ لن نعرض بثًا غير متصل على أنه يعمل.</small></div></div><div class="tiktok-feed">${feed}</div>`;
 }
 let gtaMapInstance = null;
 let gtaMapLayer = null;
@@ -458,9 +546,10 @@ function formatTime(ts) {
 }
 
 function xScreen() {
-  const tweets = state.tweets || [];
-  const list = tweets.length ? tweets.map((t, i) => `<article class="tweet-card"><header><b>${escapeHTML(t.author || characterDisplayName())}</b><small>${formatTime(t.at)}</small></header><p>${escapeHTML(t.text)}</p><button type="button" class="tweet-delete" data-remove-tweet="${i}">حذف</button></article>`).join('') : empty('ما فيه تغريدات', 'اكتب أول تغريدة لشخصية الـ RP.', 'x');
-  return `${appHead('X', 'موجز ساوث كينق')}<form class="compose-form" id="tweetForm"><textarea id="tweetText" rows="3" maxlength="280" placeholder="ماذا يحدث في المدينة؟" required></textarea><div class="compose-bar"><small id="tweetCount">٠ / ٢٨٠</small><button class="app-action" type="submit">نشر</button></div></form><div class="tweet-feed">${list}</div>`;
+  const posts = socialFeeds.x;
+  const list = Array.isArray(posts) ? posts.map(post => `<article class="x-post"><header><span class="social-avatar">${escapeHTML((post.author || 'م').charAt(0))}</span><div class="x-author"><b>${escapeHTML(post.author)}</b><small>${formatTime(post.createdAt)}</small></div><span class="x-brand-mark">X</span></header><p>${escapeHTML(post.text)}</p><div class="x-post-actions"><button type="button" class="social-like ${post.viewerLiked ? 'is-liked' : ''}" data-social-like="x" data-post-id="${escapeHTML(post.id)}" aria-pressed="${post.viewerLiked}"><span aria-hidden="true">♥</span> ${toArabicNumber(post.likeCount)}</button><span>${toArabicNumber(post.comments.length)} رد</span>${post.isOwner ? `<button type="button" class="social-delete" data-social-delete="x" data-post-id="${escapeHTML(post.id)}">حذف</button>` : ''}</div><div class="social-comments">${post.comments.map(comment => `<p><b>${escapeHTML(comment.author)}</b> ${escapeHTML(comment.text)}</p>`).join('')}</div><form class="social-comment-form" data-social-comment="x" data-post-id="${escapeHTML(post.id)}"><input type="text" maxlength="500" placeholder="اكتب ردًا…" required /><button type="submit">رد</button></form></article>`).join('') : '<div class="social-loading">جار تحميل موجز X…</div>';
+  const feed = Array.isArray(posts) ? (posts.length ? list : empty('الموجز جديد', 'اكتب أول منشور لشخصية RP؛ سيظهر للاعبين بعد نشره.', 'x')) : list;
+  return `${appHead('X', 'موجز ساوث كينق')}<section class="x-compose-card"><span class="social-avatar">${escapeHTML((characterDisplayName() || 'م').charAt(0))}</span><form id="tweetForm"><textarea id="tweetText" rows="3" maxlength="280" placeholder="ماذا يحدث في المدينة؟" required></textarea><div class="compose-bar"><small id="tweetCount">٠ / ٢٨٠</small><button class="x-post-button" type="submit">نشر</button></div></form></section><div class="x-feed">${feed}</div>`;
 }
 
 function messagesScreen() {
@@ -501,10 +590,11 @@ function whatsappThreadScreen(index) {
 }
 
 function walletScreen() {
-  if (rpData) {
-    return `${appHead('Wallet', 'رصيد الشخصية من البوت')}<div class="wallet-balance"><small>النقد</small><strong>${toArabicNumber(rpData.balance.cash)} <small>ر.م</small></strong><span>الرصيد البنكي: ${toArabicNumber(rpData.balance.bank)} ر.م</span></div><p class="store-disclaimer">عرض رصيد RP للقراءة فقط.</p>`;
-  }
-  return `${appHead('Wallet', 'المحفظة')}<div class="wallet-balance"><small>النقد</small><strong>— <small>ر.م</small></strong><span>الرصيد البنكي: —</span></div><p class="store-disclaimer">اربط الشخصية من البوت لعرض الرصيد الحقيقي.</p>`;
+  const cash = bankData ? bankData.cash : rpData?.balance?.cash;
+  const bank = bankData ? bankData.bank : rpData?.balance?.bank;
+  const transactions = bankData?.transactions || [];
+  const transactionList = transactions.length ? transactions.map(item => `<div class="bank-transaction"><span><b>${escapeHTML(({ deposit: 'إيداع', withdraw: 'سحب', transfer_out: 'تحويل صادر', transfer_in: 'تحويل وارد' })[item.type] || 'عملية')}</b><small>${item.other == null ? '' : `هوية ${toArabicNumber(item.other)}`}</small></span><strong class="${item.type === 'transfer_in' ? 'positive' : 'negative'}">${item.type === 'deposit' || item.type === 'transfer_out' ? '−' : '+'}${toArabicNumber(item.amount)} ر.م</strong></div>`).join('') : '<p class="hint-line">لا توجد معاملات مسجلة.</p>';
+  return `${appHead('South Bank', 'بنك ساوث كينق · رصيد الشخصية من البوت')}<div class="south-bank-card"><div class="bank-card-top"><span>South Bank</span><span>RP</span></div><small>الرصيد البنكي</small><strong>${bank == null ? '…' : toArabicNumber(bank)} <small>ر.م</small></strong><div class="bank-cash-line"><span>الكاش</span><b>${cash == null ? '…' : toArabicNumber(cash)} ر.م</b></div></div><section class="bank-operation-card"><h2>إيداع في البنك</h2><form id="bankDepositForm" class="bank-form"><input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="المبلغ من الكاش" required /><button type="submit">إيداع</button></form><h2>سحب إلى الكاش</h2><form id="bankWithdrawForm" class="bank-form"><input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="المبلغ من البنك" required /><button type="submit">سحب</button></form><h2>تحويل إلى شخصية</h2><form id="bankTransferForm" class="bank-form bank-transfer-form"><input name="recipientIdentity" type="number" min="1" step="1" inputmode="numeric" placeholder="رقم الهوية" required /><input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="المبلغ البنكي" required /><button type="submit">تحويل</button></form><p class="store-disclaimer">التحويل إلى رقم هوية شخصية مقبولة في البوت. يتحقق الخادم من الرصيد والحالة ويسجل طرفي العملية.</p></section><section class="bank-history"><h2>آخر العمليات</h2>${transactionList}</section>`;
 }
 
 function cameraScreen() {
@@ -866,76 +956,105 @@ function bindAppActions(root) {
     if (notice) notice.textContent = 'إذا منع الموقع العرض هنا، فذلك بسبب سياسة الموقع نفسه.';
   });
 
-  // TikTok — رابط
-  $('#tiktokAddForm', root)?.addEventListener('submit', event => {
-    event.preventDefault();
-    const video = parseTikTokVideoUrl($('#tiktokUrlInput', root)?.value);
-    if (!video) { showToast('أدخل رابط فيديو TikTok عام بصيغته الكاملة'); return; }
-    if (state.tiktokVideos.some(url => parseTikTokVideoUrl(url)?.id === video.id)) { showToast('هذا المقطع مضاف بالفعل'); return; }
-    state.tiktokVideos = [video.url, ...state.tiktokVideos].slice(0, 5);
-    saveState();
-    renderApp('tiktok');
-    showToast('تمت إضافة فيديو TikTok');
-  });
-  root.querySelectorAll('[data-remove-tiktok]').forEach(button => button.addEventListener('click', () => {
-    const id = button.dataset.removeTiktok;
-    state.tiktokVideos = state.tiktokVideos.filter(url => parseTikTokVideoUrl(url)?.id !== id);
-    saveState();
-    renderApp('tiktok');
-    showToast('تمت إزالة المقطع');
-  }));
-
-  // TikTok — رفع محلي
-  $('#localVideoInput', root)?.addEventListener('change', event => {
-    const file = event.target.files?.[0];
+  $('#localVideoInput', root)?.addEventListener('change', async event => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith('video/')) { showToast('اختر ملف فيديو'); return; }
-    if (file.size > 3.5 * 1024 * 1024) { showToast('الفيديو كبير (الحد ~3.5 ميجا)'); return; }
-    if ((state.localVideos || []).length >= 4) { showToast('الحد 4 فيديوهات محلية'); return; }
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.localVideos = [{ name: file.name, dataUrl: reader.result, at: Date.now() }, ...(state.localVideos || [])].slice(0, 4);
-      try {
-        saveState();
-        renderApp('tiktok');
-        showToast('تم رفع الفيديو');
-      } catch {
-        state.localVideos = (state.localVideos || []).slice(1);
-        showToast('مساحة التخزين ممتلئة؛ جرّب فيديو أصغر');
-      }
-    };
-    reader.onerror = () => showToast('فشل قراءة الملف');
-    reader.readAsDataURL(file);
+    input.disabled = true;
+    showToast('جار رفع الفيديو إلى تخزين ساوث كينق…');
+    try {
+      const caption = ($('#tiktokCaption', root)?.value || '').trim();
+      await uploadTiktokVideo(file, caption);
+      renderApp('tiktok');
+      showToast('تم رفع المقطع ونشره للاعبين');
+    } catch (error) {
+      showToast(apiMessage(error.message));
+    } finally {
+      input.value = '';
+      input.disabled = false;
+    }
   });
-  root.querySelectorAll('[data-remove-local]').forEach(button => button.addEventListener('click', () => {
-    const index = Number(button.dataset.removeLocal);
-    state.localVideos = (state.localVideos || []).filter((_, i) => i !== index);
-    saveState();
-    renderApp('tiktok');
-    showToast('تمت إزالة الفيديو');
-  }));
 
-  // X — تغريد
   const tweetText = $('#tweetText', root);
   tweetText?.addEventListener('input', () => {
     const count = $('#tweetCount', root);
     if (count) count.textContent = `${tweetText.value.length} / 280`;
   });
-  $('#tweetForm', root)?.addEventListener('submit', event => {
+  $('#tweetForm', root)?.addEventListener('submit', async event => {
     event.preventDefault();
     const text = ($('#tweetText', root)?.value || '').trim();
     if (!text) return;
-    state.tweets = [{ text, author: characterDisplayName(), at: Date.now() }, ...(state.tweets || [])].slice(0, 50);
-    saveState();
-    renderApp('x');
-    showToast('تم نشر التغريدة');
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    try {
+      const result = await apiRequest('/api/social/x', { method: 'POST', body: JSON.stringify({ text }) });
+      socialFeeds.x = [result.post, ...(socialFeeds.x || [])].slice(0, 40);
+      renderApp('x');
+      showToast('تم نشر المنشور في موجز المدينة');
+    } catch (error) {
+      showToast(apiMessage(error.message));
+      if (button?.isConnected) button.disabled = false;
+    }
   });
-  root.querySelectorAll('[data-remove-tweet]').forEach(button => button.addEventListener('click', () => {
-    const index = Number(button.dataset.removeTweet);
-    state.tweets = (state.tweets || []).filter((_, i) => i !== index);
-    saveState();
-    renderApp('x');
+  root.querySelectorAll('[data-social-like]').forEach(button => button.addEventListener('click', async () => {
+    const kind = button.dataset.socialLike;
+    const postId = button.dataset.postId;
+    button.disabled = true;
+    try {
+      const result = await apiRequest(`/api/social/${kind}/${encodeURIComponent(postId)}/like`, { method: 'POST', body: '{}' });
+      socialFeeds[kind] = (socialFeeds[kind] || []).map(post => post.id === postId ? result.post : post);
+      renderApp(kind);
+    } catch (error) {
+      showToast(apiMessage(error.message));
+      if (button.isConnected) button.disabled = false;
+    }
   }));
+  root.querySelectorAll('[data-social-comment]').forEach(form => form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const currentForm = event.currentTarget;
+    const kind = currentForm.dataset.socialComment;
+    const postId = currentForm.dataset.postId;
+    const input = currentForm.querySelector('input');
+    const text = input?.value.trim() || '';
+    if (!text) return;
+    const button = currentForm.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    try {
+      await apiRequest(`/api/social/${kind}/${encodeURIComponent(postId)}/comments`, { method: 'POST', body: JSON.stringify({ text }) });
+      await refreshSocialFeed(kind);
+    } catch (error) {
+      showToast(apiMessage(error.message));
+      if (button?.isConnected) button.disabled = false;
+    }
+  }));
+  root.querySelectorAll('[data-social-delete]').forEach(button => button.addEventListener('click', async () => {
+    const kind = button.dataset.socialDelete;
+    const postId = button.dataset.postId;
+    button.disabled = true;
+    try {
+      await apiRequest(`/api/social/${kind}/${encodeURIComponent(postId)}`, { method: 'DELETE' });
+      socialFeeds[kind] = (socialFeeds[kind] || []).filter(post => post.id !== postId);
+      renderApp(kind);
+      showToast('تم حذف المنشور من الموجز');
+    } catch (error) {
+      showToast(apiMessage(error.message));
+      if (button.isConnected) button.disabled = false;
+    }
+  }));
+
+  $('#bankDepositForm', root)?.addEventListener('submit', event => {
+    event.preventDefault();
+    void executeBankOperation(event.currentTarget, 'deposit');
+  });
+  $('#bankWithdrawForm', root)?.addEventListener('submit', event => {
+    event.preventDefault();
+    void executeBankOperation(event.currentTarget, 'withdraw');
+  });
+  $('#bankTransferForm', root)?.addEventListener('submit', event => {
+    event.preventDefault();
+    void executeBankOperation(event.currentTarget, 'transfer');
+  });
+  $('#settingsBuySim', root)?.addEventListener('click', () => { void purchaseSim('settingsBuySim'); });
 
   // Messages
   $('#newChatForm', root)?.addEventListener('submit', event => {
