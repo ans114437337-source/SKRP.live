@@ -99,13 +99,20 @@ export function selectedCharacterData(userRecord, characterIndex) {
 export function canOpenPhone(userRecord, characterIndex, env = process.env) {
   const character = userRecord?.characters?.[characterIndex];
   if (character?.id?.accepted !== true || !Array.isArray(character.inv)) return false;
-  const names = (env.SOUTHKING_PHONE_ITEM || 'phone,جوال,الهاتف المحمول').split(',').map(n => n.trim().toLowerCase()).filter(Boolean);
+  const names = (env.SOUTHKING_PHONE_ITEM || 'phone,جوال,الهاتف المحمول')
+    .split(',')
+    .map(n => n.trim().toLowerCase().replace(/\s+/g, ' '))
+    .filter(Boolean);
   return character.inv.some(e => {
     if (!e || typeof e !== 'object') return false;
-    const rawName = e.item ?? e.name ?? e.itemName ?? e.label ?? e.title ?? '';
-    const itemName = String(rawName).trim().toLowerCase();
-    const count = Number(e.count ?? e.amount ?? e.quantity ?? 0);
-    return names.includes(itemName) && count > 0;
+    // نقرأ الاسم من أكثر من حقل محتمل
+    const rawName = e.item ?? e.name ?? e.itemName ?? e.label ?? e.title ?? e.id ?? '';
+    const itemName = String(rawName).trim().toLowerCase().replace(/\s+/g, ' ');
+    // الكمية من أكثر من حقل
+    const count = Number(e.count ?? e.amount ?? e.quantity ?? e.qty ?? 1);
+    if (count <= 0) return false;
+    // تطابق كامل أو يحتوي على أحد الأسماء
+    return names.some(n => itemName === n || itemName.includes(n) || n.includes(itemName));
   });
 }
 
