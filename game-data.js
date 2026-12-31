@@ -289,7 +289,8 @@ export async function purchaseSim(discordId, characterIndex) {
   const { users, counters } = await getWriteCollections();
   const prefix = `characters.${characterIndex}`;
   const selector = { guild: process.env.SOUTHKING_GUILD_ID, user: discordId };
-  const projection = { [`${prefix}.id.accepted`]: 1, [`${prefix}.cash`]: 1, [`${prefix}.phoneNumber`]: 1 };
+  // Numeric array paths are not supported in projections; read the whole array.
+  const projection = { _id: 0, characters: 1 };
   const record = await users.findOne(selector, { projection });
   const character = record?.characters?.[characterIndex];
   if (!character?.id?.accepted) return { error: 'character_not_accepted' };
