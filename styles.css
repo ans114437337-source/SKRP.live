@@ -395,3 +395,15 @@ body{background:radial-gradient(ellipse at 50% 42%,#172d55 0%,transparent 38%),l
 
 .wallpaper-upload-row{display:grid;gap:8px;margin-top:12px}
 .wallpaper-preview{background-size:cover!important;background-position:center!important}
+
+/* South King RP SIM purchase card */
+.sim-purchase-card{margin:12px 0 10px;padding:12px;border:1px solid #80adff38;border-radius:17px;background:linear-gradient(135deg,#367deb26,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12}
+.sim-card-heading{display:flex;align-items:center;justify-content:space-between;color:#f4f8ff;font-size:10px;font-weight:600}
+.sim-card-heading strong{font:700 16px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;color:#cfe2ff;direction:rtl}
+.sim-card-heading small{font:500 8px var(--font);color:#a9bbd3}
+.sim-purchase-card>p{font-size:8px;line-height:1.7;color:#a8b8ce;margin:7px 0}
+.sim-owned-number{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;margin:8px 0;border:1px solid #71d6a434;border-radius:11px;background:#35a76b12}
+.sim-owned-number span{font-size:8px;color:#a8c9ba}
+.sim-owned-number strong{font:700 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Arial,sans-serif;color:#d5ffea;direction:ltr;letter-spacing:1px}
+.sim-buy-button{height:41px;margin-top:6px;font-size:11px}
+.sim-buy-button[hidden]{display:none}
