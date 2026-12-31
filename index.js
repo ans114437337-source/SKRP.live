@@ -1,10 +1,25 @@
 import express from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { router } from './auth-routes.js';
+import { socialRouter } from './social-routes.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = express();
+const serverDirectory = path.dirname(fileURLToPath(import.meta.url));
+const fallbackRoot = path.resolve(serverDirectory, '..');
+const configuredRoot = process.env.SOUTHKING_WEB_ROOT
+  ? path.resolve(process.env.SOUTHKING_WEB_ROOT)
+  : null;
+const rootCandidates = [
+  configuredRoot,
+  fallbackRoot,
+  process.cwd(),
+  path.resolve(process.cwd(), '..')
+].filter(Boolean);
+const root = [...new Set(rootCandidates)].find(candidate =>
+  ['index.html', 'app.js', 'styles.css'].every(file => fs.existsSync(path.join(candidate, file)))
+) || fallbackRoot;
 const port = Number(process.env.PORT) || 3000;
 
 app.disable('x-powered-by');
@@ -18,19 +33,35 @@ app.use((req, res, next) => {
 });
 app.use(express.json({ limit: '8kb', strict: true }));
 app.use(router);
+app.use(socialRouter);
+
+function serveFrontendFile(fileName, { cache = 'no-cache', extraHeaders = {} } = {}) {
+  const filePath = path.join(root, fileName);
+  return (_req, res, next) => {
+    if (!fs.existsSync(filePath)) {
+      return res.status(503)
+        .set('Cache-Control', 'no-store')
+        .type('text')
+        .send('ملفات واجهة South King RP غير موجودة في نسخة الاستضافة. أعد النشر من جذر المشروع الذي يحتوي index.html وapp.js وstyles.css وassets/.');
+    }
+    res.set({ 'Cache-Control': cache, ...extraHeaders });
+    return res.sendFile(filePath, error => {
+      if (error && !res.headersSent) next(error);
+    });
+  };
+}
 
 app.get('/healthz', (_req, res) => res.status(200).json({ ok: true }));
-app.get('/', (_req, res) => res.sendFile(path.join(root, 'index.html')));
-app.get('/index.html', (_req, res) => res.sendFile(path.join(root, 'index.html')));
-app.get('/app.js', (_req, res) => res.sendFile(path.join(root, 'app.js')));
-app.get('/styles.css', (_req, res) => res.sendFile(path.join(root, 'styles.css')));
-app.get('/manifest.webmanifest', (_req, res) => res.sendFile(path.join(root, 'manifest.webmanifest')));
-app.get('/service-worker.js', (_req, res) => {
-  res.set('Service-Worker-Allowed', '/');
-  res.sendFile(path.join(root, 'service-worker.js'));
-});
-app.get('/manus-routes.json', (_req, res) => res.sendFile(path.join(root, 'manus-routes.json')));
-app.get('/south-king-banner.mp4', (_req, res) => res.sendFile(path.join(root, 'south-king-banner.mp4')));
+app.get('/', serveFrontendFile('index.html'));
+app.get('/index.html', serveFrontendFile('index.html'));
+app.get('/app.js', serveFrontendFile('app.js'));
+app.get('/styles.css', serveFrontendFile('styles.css'));
+app.get('/manifest.webmanifest', serveFrontendFile('manifest.webmanifest'));
+app.get('/service-worker.js', serveFrontendFile('service-worker.js', {
+  extraHeaders: { 'Service-Worker-Allowed': '/' }
+}));
+app.get('/manus-routes.json', serveFrontendFile('manus-routes.json'));
+app.get('/south-king-banner.mp4', serveFrontendFile('south-king-banner.mp4', { cache: 'public, max-age=86400' }));
 app.use('/assets', express.static(path.join(root, 'assets'), {
   dotfiles: 'deny',
   index: false,
@@ -43,5 +74,5 @@ app.use('/auth', (_req, res) => res.status(404).set('Cache-Control', 'no-store')
 app.use((_req, res) => res.status(404).type('text').send('Not found'));
 
 app.listen(port, '0.0.0.0', () => {
-  console.log(`South King RP server listening on ${port}`);
+  console.log(`South King RP server listening on ${port}; web root: ${root}`);
 });
